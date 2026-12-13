@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>谭诚 · 项目观察笔记</title><link rel="stylesheet" href="studies.css"></head>
+<body><header><a id="back" href="index.html">返回选版</a><strong>谭诚 / PROJECT NOTES</strong><a href="english.html">English</a></header>
+<div class="layout"><nav class="rail" aria-label="项目案例"><span>作品内页</span><a id="flagship" href="mechanisms.html">美味的同事</a><a href="#research">单图三维重建</a><a href="#fps">个人 FPS</a><a href="#bronze">青铜推演</a><a href="#ray">GPU 光线追踪</a></nav><main>
+<section id="research"><p class="eyeline">MSc Computing · 帝国理工学院</p><h1>从一张图，<br>到可以绕看的表面。</h1>
+<p class="lead">正面像不像，只能回答问题的一半。我的硕士项目把几何和外观拆成两个可替换的环节，再用固定视角检查模型的轮廓、纹理和背面。</p>
+<div class="diptych"><figure><img src="media/research.jpg" alt="人鱼资产完整正面渲染，头部、面部、手臂与尾鳍均在画幅内"><figcaption>人鱼样本 · 正面</figcaption></figure><figure><img src="media/mermaid-back.jpg" alt="同一人鱼资产完整背面渲染"><figcaption>同一资产 · 背面</figcaption></figure></div>
+<h2>网格是两套模型的接口</h2><p>TRELLIS.2 先生成几何。我从同一网格的六个固定视角得到位置图和法线图，用它们约束 MV-Adapter 的外观生成，再把六张视图的颜色投影、融合到 UV 图集。这样，更换中间网格时，前后版本仍可以在同一组相机下比较。</p>
+<figure class="viewer"><img id="pipelineImage" src="media/evidence/pipeline-reference.jpg" alt="巫师样本的完整参考图"><figcaption id="pipelineCaption">输入参考图提供服饰、姿态和颜色线索。帽檐遮住的部分需要通过几何与其他视角检查。</figcaption></figure>
+<div id="stages" class="options" aria-label="选择实际管线产物"></div>
+<h2>一次平滑，两种结果</h2><p>人鱼后脑的部分发束在重网格后更连贯。花朵里相邻的薄瓣却会变厚，一些边缘甚至连在一起。我会保留两种网格，按资产检查细小间隙与轮廓，再决定哪一个适合继续做外观。</p>
+<div class="pairs"><figure><img src="media/hair-base.jpg" alt="基础网格的发束局部"><figcaption>发束 · 基础</figcaption></figure><figure><img src="media/hair-remesh.jpg" alt="重网格后的发束局部"><figcaption>发束 · 重网格</figcaption></figure><figure><img src="media/plant-base.jpg" alt="基础网格的花瓣局部"><figcaption>花瓣 · 基础</figcaption></figure><figure><img src="media/plant-remesh.jpg" alt="重网格后的花瓣局部"><figcaption>花瓣 · 重网格</figcaption></figure></div>
+<p class="credit">输入题材来自 TRELLIS.2 项目图库。网格、纹理图集和各视角渲染为个人研究管线产物。局部对照的两列均使用匹配视角。</p><a href="https://github.com/TelunsusuTT/single-image-3d-refinement">查看管线与评估代码</a></section>
+<section id="fps"><p class="eyeline">个人项目 · Unity / C# · 2026.02–04</p><h2 class="title">一次输入，要给几次反馈？</h2><p class="lead">我独立完成第一人称移动、瞄准、实体弹、敌人行为与状态反馈。做这个原型时，我想让玩家能分清自己按下了开火键，还是已经命中了目标。</p>
+<figure class="viewer dark"><div class="scope-frame"><img id="fpsImage" src="media/evidence/fps-aim.jpg" alt="个人 FPS 游戏画面"></div><figcaption id="fpsCaption"></figcaption></figure>
+<div class="options" id="fpsStages"></div><button id="scope" class="toolbtn" aria-pressed="false">放大画面中央</button>
+<h3>从输入到画面</h3><div class="ledger"><p><b>瞄准与开火</b>相机的准星确定玩家关注的点。位于画面右侧的枪口从自己的位置朝这个点生成实体弹。后坐、枪口光和准星扩张对应开火事件。</p><p><b>接触与命中</b>弹体接触可受伤对象后，由伤害接口处理命中。此时显示的命中记号与开火反馈分开，打到墙面则可以只有接触特效。</p><p><b>对象复用</b>子弹、枪口光与命中特效回到对象池。下次取出时重置速度、粒子和生命周期，避免上一发的状态留到下一次。</p></div>
+<p>敌人在巡逻与追击之间切换。距离、视野和遮挡共同决定它能不能看见玩家，死亡事件则停止导航并清理碰撞。</p>
+<p class="credit">玩法、AI 与反馈由我开发。画面含第三方美术，包括 Infima Games 的 Low Poly Shooter Pack – Free Sample。</p><a href="https://github.com/TelunsusuTT/FPS-Demo-Unity">查看 Unity 项目代码</a></section>
+<section id="bronze"><p class="eyeline">祖龙娱乐 · 游戏开发实习 · 2024 夏</p><h2 class="title">滑动以后，棋盘先做什么？</h2><p class="lead">在《龙族：卡塞尔之门》的限时活动《青铜推演》中，我先用 Unity 白模验证 9 × 9 棋盘的规则，再到 UE4 与 UnLua 正式工程中参与玩法逻辑与测试。</p>
+<figure class="viewer board"><img id="boardImage" src="media/evidence/board-01.jpg" alt="活动实机棋盘局部"><figcaption id="boardCaption"></figcaption></figure><label class="scrubber">拖动还原这一步的结算 <input id="boardSlider" type="range" min="1" max="6" value="1"><output id="boardReadout">1 / 6</output></label>
+<p>二维数组记录每格归属。长度不同的滑块需要整块检测边界、重叠与支撑。消行、上方块下落和底部补行分开呈现后，策划、UI 和程序就能逐步核对玩家看见的顺序。</p><p class="credit">六张图均截自正式活动的同一段录像（01:29.60–01:31.12），展示横移到补行的过程。本人负责可玩白模，并参与正式工程逻辑与联调。</p></section>
+<section id="ray"><p class="eyeline">图形学课程 · GLSL / ShaderLabWeb</p><h2 class="title">从一个像素，读回整个场景。</h2><p class="lead">在课程提供的框架中，我实现相机射线、物体求交与表面着色。这个扩展场景把球体、墙面和棋盘地面放进同一张图，让反射、遮挡与投影可以一起检查。</p>
+<div class="lensbench" id="lensbench" tabindex="0" role="group" aria-label="渲染图取样器，点击取样或使用方向键移动"><div class="lensframe"><img id="rayImage" src="media/ray.jpg" alt="完整光追课程渲染图"><i id="reticle" aria-hidden="true"></i></div><div class="sample"><canvas id="sample" width="300" height="300"></canvas><span>局部像素放大</span></div></div>
+<p class="credit">点选或拖动画面，方向键可微调取样位置。右侧放大镜从同一张原始结果图采样。</p></section>
+</main></div><footer>谭诚 Cheng Tan　/　<a href="mailto:tancheng2021@163.com">tancheng2021@163.com</a></footer><script src="studies.js"></script></body></html>

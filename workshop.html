@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092d31"><title>谭诚 · 运动工坊</title>
+<style>
+:root{--night:#092d31;--line:#47716d;--mint:#c1f9de;--pale:#e5eedf;--chart:#c7f478;--pink:#ffad9b;--ink:#143b37;--sans:"Inter","Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--pale);font:16px/1.65 var(--sans)}a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pink);outline-offset:3px}button{touch-action:manipulation}.wrap{max-width:1560px;padding:0 clamp(16px,3.7vw,64px);margin:auto}.mast{display:flex;justify-content:space-between;align-items:center;min-height:64px;border-bottom:1px solid var(--line);gap:10px}.mark{display:flex;align-items:center;gap:9px;font-weight:750;line-height:1.2}.mark svg{width:46px;height:32px}.mark small{display:block;color:var(--mint);font:11px/1.5 var(--mono);letter-spacing:.055em}.mast nav{display:flex;align-items:center;gap:clamp(8px,2vw,30px);font-size:14px}.mast a{text-decoration:none}.mast a:hover{text-decoration:underline}.hero{display:grid;grid-template-columns:minmax(235px,.72fr) minmax(0,1.62fr);gap:clamp(20px,4vw,75px);align-items:center;padding:clamp(25px,3.5vw,57px) 0 32px}.eyebrow{font:13px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}.hero h1{margin:10px 0 0;font-size:clamp(52px,6vw,105px);line-height:1.04;letter-spacing:-.075em;color:var(--pale)}.hero h1 span{display:block}.script{display:block;font:italic 400 clamp(27px,3.7vw,60px)/1.05 Baskerville,"Iowan Old Style",Georgia,serif;letter-spacing:-.055em;color:var(--chart);margin:9px 0 18px}.lede{color:#d0e2d9;margin:0 0 14px;max-width:31em}.hero aside{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:15px;font-size:14px;color:#d3e2d7}.hero aside .cross{font:27px/1 var(--mono);color:var(--chart)}.bench{border:1px solid #77a49b;min-width:0;background:#0e383a;box-shadow:4px 4px 0 #031f23}.toolbar,.ruler,.readout,.testopts{display:flex;align-items:center;gap:10px}.toolbar,.ruler{justify-content:space-between}.toolbar{padding:9px 13px;border-bottom:1px solid var(--line)}.toolbar strong{line-height:1.2;font-size:15px}.toolbar small{font:12px var(--mono);color:var(--mint)}.ruler{margin:0 10px;background:repeating-linear-gradient(90deg,transparent 0 11px,#5b8275 11px 12px) bottom/100% 5px no-repeat;height:12px}.stage{padding:2px 10px 7px;position:relative}#scene{width:100%;height:auto;display:block;background:#113e40;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}#scene text{font:12px var(--mono);letter-spacing:.05em;pointer-events:none}.board-capt{display:flex;align-items:center;justify-content:space-between;padding:0 12px 6px;gap:5px;font-size:12px;color:#bbd5cc}.board-capt span:last-child{font-family:var(--mono)}.controls{border-top:1px solid var(--line);padding:11px 12px;display:grid;grid-template-columns:1fr auto;gap:8px 13px;align-items:center}.testopts{gap:7px;flex-wrap:wrap}.controls button{font-size:14px;line-height:1.3;min-height:38px;border:1px solid #6c9286;background:transparent;padding:5px 11px;border-radius:2px}.controls button:hover{border-color:#d1f7d5}.controls .action{background:var(--chart);border-color:var(--chart);color:#15392f;font-weight:750}.controls .switch{display:flex;gap:0}.switch button:first-child{border-radius:3px 0 0 3px}.switch button+button{border-radius:0 3px 3px 0}.switch [aria-pressed=true]{background:#c5dfcf;color:#123b37;font-weight:700}.controls .reset{justify-self:end;border:0;text-decoration:underline;text-underline-offset:4px;min-width:40px;padding-inline:4px}.controls .block[aria-pressed=true]{background:#764b44;border-color:#ffa490}.statusbox{border-top:1px solid var(--line);background:#092f31;padding:9px 13px;min-height:63px;display:flex;align-items:flex-start;gap:10px}.statusbox i{display:block;width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:7px;background:var(--chart);box-shadow:0 0 10px #c4e96e66}.statusbox[data-signal=warn] i{background:var(--pink)}.statusbox strong{font-size:15px}.statusbox p{font-size:14px;margin:0;color:#c2d6cb}.sitebody{background:var(--pale);color:var(--ink);padding:36px 0}.sec-title{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #79988b;padding-bottom:9px;gap:15px}.sec-title h2,.about h2{margin:0;font-weight:700;font-size:clamp(25px,3.1vw,47px);letter-spacing:-.045em;line-height:1.16}.sec-title small,.spec{font:13px var(--mono);letter-spacing:.035em}.feature{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(18px,4vw,65px);align-items:center;padding:24px 0 34px}.feature figure{margin:0}.feature img{width:100%;display:block;border:1px solid #789889}.feature figcaption{font-size:13px;color:#446253;margin-top:4px}.feature h3,.subcard h3{margin:7px 0;font-size:clamp(24px,3.4vw,47px);line-height:1.18;letter-spacing:-.045em}.feature p,.subcard p{margin:7px 0 11px}.case-link{display:inline-block;padding:8px 12px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:650}.case-link:hover{background:#365c4d}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 35px}.subcard{display:grid;grid-template-columns:minmax(105px,.65fr) minmax(0,1.4fr);gap:15px;align-items:start;padding:22px 0;border-top:1px solid #94aa9a}.subcard img{width:100%;aspect-ratio:1.36;object-fit:cover;border:1px solid #94aa9a}.subcard img.full{object-fit:contain;background:#fff}.subcard h3{font-size:22px}.subcard p{font-size:15px;line-height:1.65}.subcard a{font-size:14px}.about{padding:35px 0;display:grid;grid-template-columns:1fr 1.8fr;gap:20px}.about p{margin:0 0 8px}.bottom{border-top:1px solid var(--line);padding:15px 0;display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap;font-size:14px}.mobile-help{display:none}
+@media(min-width:1440px){.hero{grid-template-columns:.8fr 1.5fr}.wrap{max-width:1500px}}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(180px,.55fr) 1.45fr;gap:20px}.hero h1{font-size:58px}.script{font-size:30px}.controls{padding:8px;gap:7px}.controls button{padding-inline:8px}.subcard{display:block}.subcard img{max-height:180px}}
+@media(max-width:760px){.hero{display:block;padding-top:25px}.hero h1{font-size:clamp(40px,8.9vw,62px);margin:0}.hero h1 span{display:inline}.hero-intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:3px 7px}.eyebrow,.lede{grid-column:1/-1}.script{font-size:clamp(22px,4vw,32px);margin:3px 0}.lede{margin:5px 0 15px}.hero aside{display:none}.toolbar small{font-size:11px}.feature{grid-template-columns:1fr}.about{grid-template-columns:1fr}.mobile-help{display:inline}.desk-help{display:none}.mast .optional{display:none}.mast{min-height:56px}.grid{gap:0 16px}.feature{padding-bottom:25px}.sec-title small{display:none}}
+@media(max-width:500px){.wrap{padding-inline:14px}.hero-intro{align-items:baseline}.script{font-size:22px}.controls{grid-template-columns:1fr}.controls .testopts{gap:4px}.controls .switch{grid-row:1;justify-self:start;margin-right:44px}.controls .reset{grid-column:1;grid-row:1}.controls .portal-tools{grid-row:3}.controls button{min-height:37px}.controls .primary-tools{grid-row:2}.primary-tools .action{flex:1}.controls .portal-tools button{flex:1}.bench .board-capt{font-size:11px}.stage{padding:3px 4px}.grid{display:block}.subcard{display:grid;grid-template-columns:90px 1fr;gap:11px}.subcard img{margin-top:4px}.subcard h3{font-size:20px}.mark svg{width:34px}.mast nav{font-size:13px}.statusbox{min-height:75px}.eyebrow{font-size:12px}.feature figcaption{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap"><header class="mast"><div class="mark"><svg aria-hidden="true" viewBox="0 0 80 45"><path d="M4 8Q22 11 34 21L40 10 46 21Q58 10 76 8Q66 31 44 31L40 43 36 31Q13 30 4 8Z" fill="#c7f478"/><path d="M17 15 37 27M63 15 43 27" stroke="#123b37" fill="none"/></svg><span>谭诚<small>CHENG TAN</small></span></div><nav><a class="optional" href="#projects">项目档案</a><a class="optional" href="#about">个人经历</a><a href="english.html#workshop" lang="en">English</a><a href="index.html">版本总览</a></nav></header>
+<main><section class="hero" aria-label="运动工坊"><div><div class="hero-intro"><div class="eyebrow">GAMEPLAY ENGINEERING / CHENG TAN</div><h1>运动<span>工坊</span></h1><i class="script">Motion Workshop</i><p class="lede">我是谭诚，做游戏客户端与图形学。在西山居的水下办公室里，我给蝠鲼写了移动控制。把它推向桌边，试试翼尖遇到障碍时会发生什么。</p></div><aside><span class="cross" aria-hidden="true">⌖</span><div>西山居 SEED ·《美味的同事》<br>Unity / C# · 三周团队作品</div></aside></div>
+<div class="bench"><div class="toolbar"><strong>水下办公室 · 运动试验台</strong><small>FLOOR PLAN / XZ</small></div><div class="ruler" aria-hidden="true"></div><div class="stage">
+<svg id="scene" tabindex="0" role="group" aria-label="蝠鲼俯视运动试验。点选地面，或聚焦后使用方向键移动，P 键尝试传送。" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#60928a" stroke-width=".45"/></pattern>
+<pattern id="large" width="70" height="70" patternUnits="userSpaceOnUse"><rect width="70" height="70" fill="url(#grid)"/><path d="M70 0H0V70" fill="none" stroke="#88ada0" stroke-width=".65"/></pattern>
+<pattern id="wall" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#234e4d"/><path d="M-2 2 2-2 M0 7 7 0 M5 9 9 5" stroke="#9ab7a1" stroke-width="1"/></pattern>
+<g id="desk"><rect x="3" y="4" width="85" height="47" rx="3" fill="#082c32" opacity=".9"/><rect width="85" height="47" rx="3" fill="#386665" stroke="#a4c9b6" stroke-width="1.2"/><rect x="8" y="7" width="37" height="20" rx="2" fill="#123b3f" stroke="#a6cab8"/><path d="M11 22l7-6 6 3 9-6 8 1m-19 14v4m-7 1h18" fill="none" stroke="#90c8ae"/><rect x="52" y="12" width="20" height="24" fill="#628877" stroke="#b8d2b8" transform="rotate(8 62 24)"/><path d="m57 19 11 1m-10 4 9 1" stroke="#305951"/></g>
+<g id="manta"><path d="M-3 10Q-4 22 5 33Q8 39 3 45" fill="none" stroke="#efffb2" stroke-width="2.5" stroke-linecap="round"/><path d="M0-13C-4-13-6-8-9-6Q-15-5-25-11L-36-17Q-33-5-24 4Q-17 9-9 7Q-4 8 0 16Q4 8 9 7Q17 9 24 4Q33-5 36-17L25-11Q15-5 9-6Q6-8 4-13Q3-17 0-13Z" fill="#d8fa88" stroke="#122f32" stroke-width="2"/><path d="M-30-11Q-19 2-6 2M30-11Q19 2 6 2" fill="none" stroke="#8ba975" stroke-width="1.4"/><path d="M-4-7Q0-4 4-7M0-3v12" fill="none" stroke="#9cb674"/><circle cx="-5" cy="-8" r="1.8" fill="#122f32"/><circle cx="5" cy="-8" r="1.8" fill="#122f32"/></g>
+</defs><rect width="600" height="340" fill="url(#large)"/><g fill="none" stroke="#a0c2ae" opacity=".8"><rect x="9" y="9" width="582" height="322" stroke-width="1.5"/><path d="M17 29V17h12M571 17h12v12M17 311v12h12M571 323h12v-12" stroke-width="2"/></g>
+<g id="furniture" aria-hidden="true"></g>
+<g fill="#accbbc" aria-hidden="true"><text x="27" y="37">A / RECEPTION</text><text x="394" y="37">B / WORKSTATIONS</text><text x="28" y="312">XZ / PLAN VIEW</text></g>
+<g fill="none" stroke="#7dded1" stroke-width="2"><circle cx="96" cy="103" r="27" stroke-dasharray="4 6"/><circle cx="96" cy="103" r="20"/><path d="M85 103h22m-11-11v22"/></g><text x="55" y="152" fill="#a9ddd2">A · 入口</text>
+<g fill="none" stroke="#ffb19c" stroke-width="2"><circle cx="480" cy="246" r="28" stroke-dasharray="4 6"/><circle cx="480" cy="246" r="21"/><path d="M470 246h20m-10-10v20"/></g><text x="454" y="295" fill="#ffd0bf">B · 出口</text>
+<g id="crate" visibility="hidden"><path d="m496 232 21-8 12 11-22 8z" fill="#ffc3a6"/><path d="m496 232 11 11v20l-11-11z" fill="#bb785c"/><path d="m507 243 22-8v20l-22 8z" fill="#df9979"/><path d="m512 244 10-4m-9 8 10-4" stroke="#754a42"/></g>
+<path id="trace" fill="none" stroke="#e2ff99" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="2 4"/><g id="goal" visibility="hidden" stroke="#f6d491" stroke-width="1.25" fill="none"><circle r="8"/><path d="M-13 0h26M0-13v26"/></g>
+<g id="actor" transform="translate(192 246) rotate(56)"><use href="#manta"/><g id="probes" stroke="#ffae98" fill="#f2a28e" fill-opacity=".15" stroke-width="1.4" stroke-dasharray="3 2" visibility="hidden"><rect x="-7" y="-14" width="14" height="21"/><rect x="-33" y="-15" width="15" height="18"/><rect x="18" y="-15" width="15" height="18"/><rect x="-6" y="14" width="12" height="21"/></g></g>
+<g id="flash" visibility="hidden" stroke="#fff0b8" stroke-width="1.7" fill="none"><circle r="27"/><circle r="36" stroke-dasharray="3 6"/></g>
+</svg></div><div class="board-capt"><span>交互原理示意 · 非实机画面</span><span class="desk-help">点地面 / 方向键移动</span><span class="mobile-help">轻点地面设定方向</span></div>
+<div class="controls"><div class="switch" role="group" aria-label="碰撞处理"><button data-mode="slide" aria-pressed="true">沿墙滑行</button><button data-mode="probes" aria-pressed="false">早期探针</button></div><button id="reset" class="reset">复位</button><div class="testopts primary-tools"><button id="run" class="action">重放斜向输入</button></div><div class="testopts portal-tools"><button class="block" id="obstruct" aria-pressed="false">占用出口</button><button id="portal">入口试传</button></div></div><div class="statusbox" id="status" role="status"><i></i><div><strong id="state">等待输入</strong><p id="message">点「重放斜向输入」将蝠鲼推向隔墙，再换一种碰撞处理试一次。</p></div></div></div></section>
+</main></div>
+<section class="sitebody" id="projects"><div class="wrap"><div class="sec-title"><h2>项目与实现</h2><small>PROJECT RECORDS</small></div><article class="feature" id="coworkers"><figure><img src="media/office.jpg" alt="美味的同事团队 Demo 中蝠鲼游过水下办公区的实机画面"><figcaption>《美味的同事》 · 团队实机画面</figcaption></figure><div><span class="spec">SEASUN SEED / 2026</span><h3>美味的同事</h3><p>扮演蝠鲼经理，吃掉同事可以获得能力，也要接手它留下的工作。四名策划、三名程序用三周完成了 Windows Demo。</p><p>我从零实现玩家与同事的角色控制，把输入、角色状态和运动执行分层，并负责同事的任务选择与导航。玩家堵住工作点时，同事会在同一工作点周边找可达落脚位置。</p><p>我还在团队技能框架上接入传送和爆破，用深度重建的世界坐标采样焦散，让办公室地面上的光斑在镜头移动时仍然稳定。</p><a class="case-link" href="mechanisms.html?from=workshop">拆开角色技术骨架</a></div></article>
+<div class="grid" id="records"></div></div></section><div class="wrap"><section class="about" id="about"><h2>关于谭诚</h2><div><p>我在帝国理工学院学习机械工程，获得一等荣誉学位，随后攻读计算机硕士。做游戏时，我关心动作如何响应输入，也关心渲染出来的角色换一个角度还保留多少细节。</p><p>在汇丰的软件工程实习中，我用 Java、SQL 和 JUnit 编写业务校验与测试。我也做过机械工程系学生大使，向到访的学生和家长介绍校园。</p></div></section><footer class="bottom"><span>谭诚 / CHENG TAN</span><a href="mailto:tancheng2021@163.com">tancheng2021@163.com</a><a href="index.html">版本总览</a></footer></div>
+<script src="cases.js"></script><script src="case-links.js"></script>
+<script>
+'use strict';
+const id = key => document.getElementById(key);
+const scene = id('scene');
+const ns = 'http://www.w3.org/2000/svg';
+function svg(tag, attrs) {
+  const el = document.createElementNS(ns, tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  return el;
+}
+const desks = [
+  {x:75,y:192,w:85,h:47},{x:173,y:70,w:85,h:47},
+  {x:353,y:83,w:85,h:47},{x:474,y:83,w:85,h:47}
+];
+const wall = {x:300,y:65,w:16,h:171};
+const crate = {x:496,y:228,w:32,h:32};
+const furniture = id('furniture');
+furniture.append(svg('rect',{x:wall.x,y:wall.y,width:wall.w,height:wall.h,fill:'url(#wall)',stroke:'#a9c7b2'}));
+for (const d of desks) furniture.append(svg('use',{href:'#desk',x:d.x,y:d.y}));
+const entry = {x:96,y:103}, exit = {x:480,y:246};
+const initial = {x:192,y:246,angle:56};
+const actor = {...initial,vx:0,vy:0};
+let mode='slide',occupied=false,dragGoal=null,replay=0,previousTime=0,frame=0,flashTime=0;
+let trail=[],contact=false,keyboardActive=false;
+const keys = new Set();
+const controls = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','a','d','w','s'];
+function say(title, detail, warn=false) {
+  if (id('state').textContent!==title) id('state').textContent=title;
+  if (id('message').textContent!==detail) id('message').textContent=detail;
+  id('status').dataset.signal=warn?'warn':'ok';
+}
+function moveElement(el,x,y){el.setAttribute('transform','translate('+x+' '+y+')')}
+function paint() {
+  id('actor').setAttribute('transform','translate('+actor.x.toFixed(2)+' '+actor.y.toFixed(2)+') rotate('+actor.angle.toFixed(1)+')');
+  id('probes').setAttribute('visibility',mode==='probes'?'visible':'hidden');
+  id('crate').setAttribute('visibility',occupied?'visible':'hidden');
+  id('goal').setAttribute('visibility',dragGoal?'visible':'hidden');
+  if(dragGoal) moveElement(id('goal'),dragGoal.x,dragGoal.y);
+  id('trace').setAttribute('d',trail.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' '));
+}
+function stopMotion() {
+  keys.clear();replay=0;dragGoal=null;actor.vx=0;actor.vy=0;keyboardActive=false;
+}
+function placeActor(position) {
+  stopMotion();Object.assign(actor,position);trail=[{x:actor.x,y:actor.y}];contact=false;
+}
+function clearFlash(){flashTime=0;id('flash').setAttribute('visibility','hidden')}
+function reset() {
+  placeActor(initial);clearFlash();paint();
+  say('等待输入','点「重放斜向输入」将蝠鲼推向隔墙，再换一种碰撞处理试一次。');
+}
+function circleHits(x,y,r,rect) {
+  const nearestX=Math.max(rect.x,Math.min(x,rect.x+rect.w));
+  const nearestY=Math.max(rect.y,Math.min(y,rect.y+rect.h));
+  return (x-nearestX)**2+(y-nearestY)**2 < r*r;
+}
+function blocked(x,y,r) {
+  if(x-r<10||x+r>590||y-r<10||y+r>330)return true;
+  return [wall,...desks].some(d=>circleHits(x,y,r,d))||(occupied&&circleHits(x,y,r,crate));
+}
+const footprints=[{x:0,y:-4,r:9},{x:-25,y:-7,r:10},{x:25,y:-7,r:10},{x:0,y:23,r:9}];
+function shapeBlocked(x,y,angle) {
+  const a=angle*Math.PI/180, co=Math.cos(a),si=Math.sin(a);
+  return footprints.some(p=>blocked(x+p.x*co-p.y*si,y+p.x*si+p.y*co,p.r));
+}
+function runReplay() {
+  placeActor(initial);clearFlash();replay=1.6;
+  say('重放斜向输入',mode==='probes'?'四个轮廓探针正随角色接近隔墙。':'以固定的斜向输入接近隔墙，观察碰撞前后的轨迹。');
+  paint();wake();
+}
+function sample(dt,dx,dy) {
+  const mag=Math.hypot(dx,dy);
+  if(mag>0) {
+    dx/=mag;dy/=mag;
+    const heading=Math.atan2(dx,-dy)*180/Math.PI;
+    const diff=((heading-actor.angle+540)%360)-180;
+    actor.angle+=diff*Math.min(1,12*dt);
+  }
+  const factor=Math.min(1,dt*(mag?10:16)),speed=151;
+  actor.vx+=(dx*speed-actor.vx)*factor;
+  actor.vy+=(dy*speed-actor.vy)*factor;
+  const nx=actor.x+actor.vx*dt,ny=actor.y+actor.vy*dt;
+  let hit=false;
+  if(mode==='probes') {
+    hit=shapeBlocked(nx,ny,actor.angle);
+    if(hit){actor.vx=0;actor.vy=0}else{actor.x=nx;actor.y=ny}
+  } else {
+    if(!blocked(nx,actor.y,14))actor.x=nx;
+    else{hit=true;actor.vx=0}
+    if(!blocked(actor.x,ny,14))actor.y=ny;
+    else{hit=true;actor.vy=0}
+  }
+  if(hit){
+    contact=true;
+    if(mode==='probes')say('探针触碰障碍','这一步的整段位移被截停。换到「沿墙滑行」并重放同一输入，观察曲线怎样改变。',true);
+    else say('沿接触面滑行','朝向障碍的位移分量受到限制，沿边缘的分量仍可执行。');
+  }
+  const last=trail.at(-1);
+  if(!last||Math.hypot(actor.x-last.x,actor.y-last.y)>2){
+    trail.push({x:actor.x,y:actor.y});if(trail.length>180)trail.shift();
+  }
+  return hit;
+}
+function step(time){
+  const dt=previousTime?Math.min((time-previousTime)/1000,.036):1/60;
+  previousTime=time;frame=0;
+  let dx=0,dy=0;
+  const wasReplay=replay>0;
+  if(wasReplay) {
+    dx=1;dy=-.64;replay=Math.max(0,replay-dt);
+  }else if(keys.size){
+    const has=(a,b)=>keys.has(a)||keys.has(b);
+    dx=Number(has('ArrowRight','d'))-Number(has('ArrowLeft','a'));
+    dy=Number(has('ArrowDown','s'))-Number(has('ArrowUp','w'));
+  }else if(dragGoal){
+    dx=dragGoal.x-actor.x;dy=dragGoal.y-actor.y;
+    if(Math.hypot(dx,dy)<6){stopMotion();dx=0;dy=0;if(!contact)say('抵达目标','再点一个位置，或使用方向键继续探索。')}
+  }
+  if(dx||dy||Math.hypot(actor.vx,actor.vy)>1) {
+    const oldX=actor.x,oldY=actor.y;
+    const hit=sample(dt,dx,dy);
+    if(dragGoal&&hit&&Math.hypot(actor.x-oldX,actor.y-oldY)<.16)stopMotion();
+  }
+  if(wasReplay&&replay===0){
+    stopMotion();
+    if(contact) {
+      if(mode==='slide')say('滑动轨迹已留下','碰到隔墙后，蝠鲼继续沿着边走。切到「早期探针」可直接重放同一段输入。');
+      else say('探针在墙边截停','这段输入遇到轮廓阻挡后停住。切到「沿墙滑行」可直接重放同一段输入。',true);
+    }
+  }
+  if(flashTime>0){
+    flashTime=Math.max(0,flashTime-dt);
+    id('flash').setAttribute('opacity',String(Math.min(1,flashTime*2)));
+    if(!flashTime)clearFlash();
+  }
+  paint();
+  if(replay||keys.size||dragGoal||flashTime||Math.hypot(actor.vx,actor.vy)>1)frame=requestAnimationFrame(step);
+  else previousTime=0;
+}
+function wake(){if(!frame)frame=requestAnimationFrame(step)}
+function teleport(atEntry=false) {
+  const direction=atEntry?0:actor.angle;
+  if(atEntry)placeActor({...entry,angle:0});
+  if(Math.hypot(actor.x-entry.x,actor.y-entry.y)>27 && Math.hypot(actor.x-exit.x,actor.y-exit.y)>27){
+    say('尚未进入端点','移到圆形端点后按 P，或点击「入口试传」从 A 点开始。',true);return;
+  }
+  const fromA=Math.hypot(actor.x-entry.x,actor.y-entry.y)<=27;
+  const next=fromA?exit:entry;
+  stopMotion();moveElement(id('flash'),next.x,next.y);
+  id('flash').setAttribute('visibility','visible');id('flash').setAttribute('opacity','1');flashTime=.8;
+  if(shapeBlocked(next.x,next.y,direction)){
+    say('落点占用 · 传送已阻止','出口处的箱子占用了蝠鲼轮廓的一部分，角色留在入口。释放出口，重新试传。',true);
+  }else{
+    placeActor({...next,angle:direction});
+    say('落点通过 · 已到'+(fromA?' B':' A')+' 点','检查身体、双翼和尾部占位后完成位移，保持朝向并清零速度。');
+  }
+  paint();wake();
+}
+id('portal').addEventListener('click',()=>teleport(true));
+id('obstruct').addEventListener('click',()=>{
+  occupied=!occupied;
+  if(occupied&&Math.hypot(actor.x-exit.x,actor.y-exit.y)<36)placeActor({...entry,angle:0});
+  id('obstruct').setAttribute('aria-pressed',occupied);
+  id('obstruct').textContent=occupied?'释放出口':'占用出口';
+  say(occupied?'出口已放置箱子':'出口已腾空','点击「入口试传」，查看完整轮廓的占位检查结果。');
+  paint();
+});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+  runReplay();
+}));
+id('run').addEventListener('click',runReplay);
+id('reset').addEventListener('click',()=>{occupied=false;mode='slide';id('obstruct').setAttribute('aria-pressed','false');id('obstruct').textContent='占用出口';document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));reset()});
+function stagePoint(event){
+  const p=scene.createSVGPoint();p.x=event.clientX;p.y=event.clientY;return p.matrixTransform(scene.getScreenCTM().inverse());
+}
+let down;
+scene.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}});
+scene.addEventListener('pointercancel',()=>{down=null});
+scene.addEventListener('pointerup',e=>{
+  if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>16)return;
+  down=null;const p=stagePoint(e);stopMotion();clearFlash();contact=false;
+  dragGoal={x:p.x,y:p.y};scene.focus({preventScroll:true});say('游向目标点','虚线记录蝠鲼实际走过的轨迹。');paint();wake();
+});
+scene.addEventListener('keydown',e=>{
+  if(e.key.toLowerCase()==='p'){e.preventDefault();if(!e.repeat)teleport();return}
+  if(!controls.includes(e.key))return;
+  e.preventDefault();dragGoal=null;replay=0;keys.add(e.key);
+  if(!keyboardActive){say('手动移动','方向键控制移动，进入任一传送端点后按 P。');keyboardActive=true}
+  wake();
+});
+scene.addEventListener('keyup',e=>{if(controls.includes(e.key)){e.preventDefault();keys.delete(e.key);if(!keys.size)keyboardActive=false}});
+scene.addEventListener('blur',()=>{keys.clear();keyboardActive=false});
+window.addEventListener('blur',()=>{keys.clear();keyboardActive=false});
+const selected=['research','fps','bronze','ray'];
+for(const key of selected) {
+  const w=works.find(work=>work.id===key),card=document.createElement('article');
+  card.className='subcard';card.id=w.id;
+  const content=key==='research'?w.method+' '+w.observation:w.method;
+  card.innerHTML='<img '+(key==='research'?'class="full" ':'')+'src="media/'+w.id+'.jpg" alt="'+w.title+'作品画面"><div><span class="spec">'+w.type+'</span><h3>'+w.title+'</h3><p>'+content+'</p><a></a></div>';
+  linkCase(card.querySelector('a'),w.id,'workshop');id('records').append(card);
+}
+const entryId=new URLSearchParams(location.search).get('project');
+if(works.some(w=>w.id===entryId))requestAnimationFrame(()=>id(entryId).scrollIntoView());
+reset();
+</script></body></html>

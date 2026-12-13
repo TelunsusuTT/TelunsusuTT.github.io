@@ -1,0 +1,13 @@
+/dist/
+/.site-build-*/
+/node_modules/
+__pycache__/
+.DS_Store
+/atlas.html
+/optics.html
+/media/preview-atlas.jpg
+/media/preview-optics.jpg
+/media/plant.jpg
+/media/evidence/reel-1.jpg
+/media/evidence/reel-2.jpg
+/media/evidence/reel-4.jpg
