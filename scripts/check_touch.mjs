@@ -92,6 +92,9 @@ async function selectResearch(page) {
 
 async function checkRoom(page, width) {
   await checkLayout(page, width);
+  assert.equal(await page.locator('#project-section').evaluate(section => section.open), false);
+  await checkTouchTargets(page, '.lobby-primary, .lobby-actions a[href="#about"], #projects, #cutArea, #about');
+  await page.locator('.lobby-primary').tap();
   await page.locator('#strip button').first().tap();
   await waitForProject(page, 'office');
   await selectResearch(page);
@@ -99,7 +102,9 @@ async function checkRoom(page, width) {
   await page.locator('#note[open]').waitFor();
   await page.locator('#note [data-close]').tap();
 
-  await checkTouchTargets(page, '#inspect, #cutPlay, [data-take]');
+  await checkTouchTargets(page, '#inspect');
+  await page.locator('#cutArea').tap();
+  await checkTouchTargets(page, '#cutPlay, [data-take]');
   await page.locator('[data-take="2"]').tap();
   await page.locator('#cutPlay').tap();
   await page.waitForFunction(() => {
@@ -166,7 +171,7 @@ try {
         await visit(page, 'index.html', width);
         await checkRoom(page, width);
         await checkDetails(page, width);
-        await visit(page, 'index.html', width);
+        await visit(page, 'index.html#projects', width);
         await selectResearch(page);
         // Keep the selected project on screen during an actual viewport rotation.
         await page.setViewportSize({width:height, height:width});
@@ -178,7 +183,7 @@ try {
           const gesture = await context.newPage();
           try {
             await gesture.setViewportSize({width, height});
-            await visit(gesture, 'index.html', width);
+            await visit(gesture, 'index.html#projects', width);
             await swipeToSecondProject(gesture);
           } finally {
             await gesture.close();

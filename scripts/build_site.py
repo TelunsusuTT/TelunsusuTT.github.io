@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = {"index.html", "brief.html", "mechanisms.html", "studies.html", "english.html"}
 OLD_PAGES = ("workshop.html", "cabinet.html", "arcade.html", "lighttable.html", "press.html")
-CODE = {"film-theme.css", "research-model.js", "case-links.js", "mechanisms.css", "mechanisms.js", "studies.css", "studies.js", "splicer.js"}
+CODE = {"film-theme.css", "research-model.js", "case-links.js", "lobby.css", "lobby.js", "mechanisms.css", "mechanisms.js", "studies.css", "studies.js", "splicer.js"}
 
 # Dynamic selections (including model variants and video seeking) need files
 # that a crawl of the initial page cannot discover.

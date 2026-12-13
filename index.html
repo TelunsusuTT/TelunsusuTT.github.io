@@ -145,33 +145,44 @@ html:has(dialog[open]){overflow:hidden}
 
 noscript a{color:var(--flame)}
 </style>
-<noscript><style>.take-buttons,.cut-console,.transport,.filmstrip,.filmlabel span,#inspect,#editJump{display:none}</style></noscript>
+<link rel="stylesheet" href="lobby.css">
+<noscript><style>.take-buttons,.cut-console,.transport,.filmstrip,.filmlabel span,#inspect,#editJump,#showFilm,.lobby-actions{display:none}</style></noscript>
 </head>
 <body>
-<a class="skip" href="#projects">跳到作品选择</a>
+<a class="skip" href="#projects">跳到作品目录</a>
 <div class="wrap">
 <header class="top">
-<a class="owner" href="#start" aria-label="谭诚的放映室，回到顶部"><span class="iris" aria-hidden="true"></span><strong>谭诚</strong><span>Cheng Tan</span></a>
-<nav class="toplinks" aria-label="主导航"><a href="#projects">作品</a><a href="#about">关于我</a><a class="contact-nav" href="#contact">联系</a><a class="overview" href="brief.html">中文速览</a><a class="english-link" lang="en" href="english.html" aria-label="Read my profile in English">English</a></nav>
+<a class="owner" href="#start" aria-label="返回放映室首页"><span class="iris" aria-hidden="true"></span><strong>放映室</strong></a>
+<nav class="toplinks" aria-label="资料与语言"><a class="overview" href="brief.html">中文速览</a><a class="english-link" lang="en" href="english.html">English</a></nav>
 </header>
-<main id="start">
-<section class="intro" aria-labelledby="page-name">
-<div><p class="unit">谭诚 · Cheng Tan</p><h1 id="page-name" class="heroTitle" lang="en">Screening <i>Room</i></h1></div>
-<div class="intro-text"><h2>游戏客户端开发与计算机图形学</h2><p>我是谭诚，本科在帝国理工读机械工程，随后在同校学习计算机。我为游戏里的角色写运动与交互逻辑，也研究怎样把一张图变成可以绕着看的三维模型。</p></div>
+<main>
+<section class="lobby-hero" id="start" aria-labelledby="page-name">
+<div class="lobby-copy">
+<h1 id="page-name">谭诚 <span lang="en">Cheng Tan</span></h1>
+<h2>游戏客户端开发与计算机图形学</h2>
+<p>我在帝国理工从机械工程转向计算机。我做游戏角色控制，也研究如何从一张图重建三维模型。</p>
+<div class="lobby-actions"><a class="lobby-primary" href="#projects">浏览作品</a><a href="#about">关于我</a></div>
+</div>
+<a class="lobby-feature" href="mechanisms.html"><img src="media/keyart.jpg" width="1400" height="788" fetchpriority="high" alt="水下办公室里的蝠鲼经理，《美味的同事》团队主视觉"><span class="feature-caption"><span>西山居 SEED · 美味的同事</span><span>查看代表作 <span aria-hidden="true">↗</span></span></span></a>
 </section>
-<div class="filmlabel" id="projects"><h2>选择作品</h2><span class="strip-help">点选底片，查看项目与我的贡献</span><span class="touch-help">点选作品，也可左右滑动画面</span></div>
+<details class="lobby-section" name="directory" id="project-section">
+<summary id="projects"><span class="section-name">作品目录</span><span class="section-hint">5 个项目 · 游戏开发与图形研究</span><span class="section-toggle" aria-hidden="true"></span></summary>
+<div class="section-body">
 <nav class="filmstrip" id="strip" aria-label="项目画面选择"></nav>
 <noscript><div class="fallback-links"><a href="mechanisms.html">美味的同事</a><a href="studies.html#fps">个人 FPS 原型</a><a href="studies.html#bronze">青铜推演</a><a href="studies.html#ray">GPU 光线追踪</a><a href="studies.html#research">单图三维重建</a></div></noscript>
 <section class="deck" id="desk" aria-label="交互项目放映台">
 <div class="deckbar"><span><i class="frameicon" aria-hidden="true"></i> PROJECT MONITOR</span><span class="readout" id="readout">STILL 01 / 05</span></div>
 <div class="projection">
-<figure class="frame" id="frame"><img id="hero-img" src="media/office.jpg" alt="《美味的同事》项目画面"><div class="frametop" aria-hidden="true"><span id="sceneType">UNITY · GAMEPLAY</span><span class="cross"></span></div><figcaption class="frametext"><small id="english" lang="en">DELICIOUS COWORKERS</small><h2 id="title">美味的同事</h2></figcaption></figure>
+<figure class="frame" id="frame"><img id="hero-img" loading="lazy" src="media/office.jpg" alt="《美味的同事》项目画面"><div class="frametop" aria-hidden="true"><span id="sceneType">UNITY · GAMEPLAY</span><span class="cross"></span></div><figcaption class="frametext"><small id="english" lang="en">DELICIOUS COWORKERS</small><h2 id="title">美味的同事</h2></figcaption></figure>
 <aside class="notes"><div class="notehead">PROJECT NOTES</div><p id="role" class="role">2026 夏 · 西山居 SEED 游戏开发实习</p><h3 id="theme">让水下角色动起来</h3><p id="synopsis" class="synopsis">三周里，我与四名策划、两位程序同伴制作了一个水下办公室。我负责角色控制、同事导航、传送与爆破技能，以及水下画面效果。</p><div class="note-actions"><a id="dive" class="case-entry" href="mechanisms.html">进入项目详解 <span aria-hidden="true">↗</span></a><button type="button" class="infoButton" id="inspect">我的贡献</button><a id="editJump" class="dive" href="#cutArea">看实机片段</a></div></aside>
 </div>
-<div class="transport"><button type="button" id="advance" class="play" aria-pressed="false"><span class="triangle" aria-hidden="true"></span><span id="playLabel">自动放映</span></button><label class="ruler"><span class="sr">拖动切换项目画面</span><input id="scrub" type="range" min="1" max="5" step="1" value="1"></label><span class="chapter-count" id="counter" aria-hidden="true">01 / 05</span><button type="button" class="clip" id="showFilm"><span class="filmicon" aria-hidden="true"></span>实机精选</button></div>
+<div class="transport"><button type="button" id="advance" class="play" aria-pressed="false"><span class="triangle" aria-hidden="true"></span><span id="playLabel">自动放映</span></button><label class="ruler"><span class="sr">拖动切换项目画面</span><input id="scrub" type="range" min="1" max="5" step="1" value="1"></label><span class="chapter-count" id="counter" aria-hidden="true">01 / 05</span></div>
 </section>
-<section class="cut-area" id="cutArea" aria-labelledby="cutTitle">
-<div class="cut-heading"><div class="unit">SCREENING NOTES</div><h2 id="cutTitle">实机片段</h2></div>
+</div>
+</details>
+<details class="lobby-section" name="directory" id="film-section">
+<summary id="cutArea"><span class="section-name">实机片段</span><span class="section-hint">游戏录像与关键帧回放</span><span class="section-toggle" aria-hidden="true"></span></summary>
+<div class="section-body cut-area">
 <div class="take-buttons" role="group" aria-label="选择实机片段">
 <button type="button" data-take="0" aria-pressed="true">同事吞食</button>
 <button type="button" data-take="1" aria-pressed="false">传送落点</button>
@@ -185,9 +196,13 @@ noscript a{color:var(--flame)}
 <ol id="cutCues" aria-label="定格到关键时刻"></ol><p id="cutObservation"></p>
 <a id="cutCase" class="dive" href="mechanisms.html">查看项目技术拆解</a></div></div>
 <noscript><a class="dive" href="media/evidence/takeover.mp4">播放吞食片段</a><a class="dive" href="media/evidence/portal.mp4">播放传送片段</a><a class="dive" href="media/evidence/fps-play.mp4">播放 FPS 片段</a><a class="dive" href="media/evidence/board-play.mp4">播放棋盘片段</a></noscript>
-</section>
-<section id="about" class="bio" aria-labelledby="bio-title">
-<div class="personal"><div class="unit" lang="en">Behind the work</div><h2 id="bio-title">关于谭诚</h2>
+<button type="button" class="clip" id="showFilm"><span class="filmicon" aria-hidden="true"></span>观看实机合辑</button>
+</div>
+</details>
+<details class="lobby-section" name="directory" id="about-section">
+<summary id="about"><span class="section-name">关于我</span><span class="section-hint">教育、实习与校园经历</span><span class="section-toggle" aria-hidden="true"></span></summary>
+<div class="section-body bio">
+<div class="personal">
 <p class="personal-lead">写角色控制器时，我会让蝠鲼反复贴着同一张办公桌游过去，看它在哪个角度卡住。做三维重建时，我会把角色转到背面，检查正面图看不到的发束。</p>
 <p>我喜欢能亲手验证的技术问题。项目笔记里保留了实机片段、角色指令的执行过程，以及同一视角下两种网格的对照，你可以自己试一遍。</p>
 <h3>教育背景</h3>
@@ -201,7 +216,8 @@ noscript a{color:var(--flame)}
 <li><time>2025 夏</time><div><h4>汇丰 · 软件工程</h4><p>在银行客服中后台项目中，我用 Java 实现业务校验，用 SQL 核对数据，并维护相应的 JUnit 测试。</p></div></li>
 <li><time>2024 夏</time><div><h4>祖龙娱乐 · 游戏开发</h4><p>我为《龙族：卡塞尔之门》的限时活动做了 Unity 棋盘白模，随后参与 UE4 与 UnLua 正式工程的玩法逻辑和测试。</p><a href="studies.html#bronze">看一次滑动如何触发消行 <span aria-hidden="true">↗</span></a></div></li>
 </ol></div>
-</section>
+</div>
+</details>
 </main>
 <footer class="contact" id="contact"><h2>联系谭诚</h2><div class="contact-actions"><a class="email" href="mailto:tancheng2021@163.com">tancheng2021@163.com</a><button type="button" id="copy-email" hidden>复制邮箱</button><span id="copy-status" role="status"></span></div></footer>
 </div>
@@ -348,4 +364,4 @@ if (navigator.clipboard?.writeText) {
   });
 }
 select(initialCase());
-</script><script src="splicer.js"></script></body></html>
+</script><script src="splicer.js"></script><script src="lobby.js"></script></body></html>

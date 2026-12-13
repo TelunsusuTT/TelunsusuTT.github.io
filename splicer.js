@@ -46,10 +46,10 @@
   const note = byId('cutObservation');
   const status = byId('cutStatus');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const canAutoPlay = () => !reduced.matches && !navigator.connection?.saveData;
+  const section = byId('film-section');
   const tabs = Array.from(document.querySelectorAll('[data-take]'));
   let clip, cueButtons, active = -1, visible = false, useStills = false;
-  let wantsPlay = canAutoPlay(), pendingSeek = null, generation = 0;
+  let wantsPlay = false, pendingSeek = null, generation = 0;
 
   function formatTime(seconds) {
     return '0:' + seconds.toFixed(1).padStart(4, '0');
@@ -73,7 +73,7 @@
     }
   }
   function reconcile() {
-    if (!wantsPlay || !visible || document.hidden || useStills || document.querySelector('dialog[open]')) {
+    if (!section.open || !wantsPlay || !visible || document.hidden || useStills || document.querySelector('dialog[open]')) {
       video.pause();
       return;
     }
@@ -212,6 +212,10 @@
   } else {
     video.poster = 'media/' + clip.cues[0][2] + '.jpg';
   }
+  section.addEventListener('toggle', () => {
+    if (!section.open) wantsPlay = false;
+    reconcile();
+  });
   document.addEventListener('visibilitychange', reconcile);
   reduced.addEventListener('change', () => { if (reduced.matches) { wantsPlay = false; reconcile(); } });
   document.querySelectorAll('dialog').forEach(dialog => {

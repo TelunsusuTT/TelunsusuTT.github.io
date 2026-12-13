@@ -49,9 +49,41 @@ try {
   assert.ok(await brief.getByRole('heading', {name: '美味的同事'}).isVisible());
   assert.equal(await brief.locator('a[download]').getAttribute('href'), 'cheng-tan-portfolio.pdf');
   assert.deepEqual(extraRequests, [], 'The brief should display with a single request.');
+  const staticHome = await reader.newPage();
+  await staticHome.goto(new URL('index.html', base).href);
+  await staticHome.locator('#projects').click();
+  assert.ok(await staticHome.locator('#project-section a[href="studies.html#fps"]').first().isVisible(),
+    'Projects remain reachable without JavaScript.');
+  await staticHome.locator('#cutArea').click();
+  assert.ok(await staticHome.locator('#film-section a[href$=".mp4"]').first().isVisible());
+  await staticHome.locator('#about').click();
+  assert.ok(await staticHome.getByRole('heading', {name:'教育背景'}).isVisible());
   await reader.close();
 
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const mediaRequests = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.endsWith('.mp4')) mediaRequests.push(request.url());
+  });
+  await page.goto(new URL('index.html', base).href);
+  for (const id of ['project-section', 'film-section', 'about-section']) {
+    assert.equal(await page.locator('#' + id).evaluate(section => section.open), false, id + ' initially closed');
+  }
+  await page.locator('.lobby-primary').click();
+  await page.locator('#strip button').first().waitFor({state:'visible'});
+  await page.locator('.lobby-actions a[href="#about"]').click();
+  await page.getByRole('heading', {name:'教育背景'}).waitFor({state:'visible'});
+  assert.equal(await page.locator('#project-section').evaluate(section => section.open), false,
+    'Switching sections keeps just the selected topic on screen.');
+  await page.goBack();
+  await page.locator('#strip button').first().waitFor({state:'visible'});
+  await page.goForward();
+  await page.getByRole('heading', {name:'教育背景'}).waitFor({state:'visible'});
+  await page.reload();
+  await page.getByRole('heading', {name:'教育背景'}).waitFor({state:'visible'});
+
   await visit('index.html?project=research');
+  assert.ok(await page.locator('#hero-img').isVisible());
   assert.ok(await page.locator('a[href="brief.html"]').first().isVisible());
   assert.equal(await page.locator('#hero-img').evaluate(image => getComputedStyle(image).objectFit), 'contain');
   for (const oldPage of ['arcade', 'workshop', 'cabinet', 'press', 'lighttable']) {
@@ -61,7 +93,10 @@ try {
   }
 
   const video = page.locator('#cutVideo');
-  assert.equal(await video.getAttribute('src'), null, 'Reduced motion keeps the film unloaded.');
+  await page.locator('#cutArea').press('Enter');
+  await page.locator('#cutPlay').waitFor({state:'visible'});
+  assert.equal(await video.getAttribute('src'), null, 'Films load only on demand.');
+  assert.deepEqual(mediaRequests, [], 'No video downloaded before the first play request.');
   for (const [i, file] of ['takeover', 'portal', 'fps-play', 'board-play'].entries()) {
     await page.locator('[data-take="' + i + '"]').click();
     await page.locator('#cutPlay').click();
@@ -80,10 +115,21 @@ try {
   await page.locator('#cutStills').click();
   await page.locator('#cutCues .cue').last().click();
   assert.match(await page.locator('#cutStill').getAttribute('src'), /board-06/);
+  await page.locator('#cutPlay').click();
+  await page.waitForFunction(() => !document.querySelector('#cutVideo').paused);
+  await page.locator('#cutArea').click();
+  await page.waitForFunction(() => document.querySelector('#cutVideo').paused && !document.querySelector('#film-section').open);
 
   // Project selection survives a reload, a case study and a return to the screening room.
+  await page.locator('.lobby-primary').click();
   await page.getByRole('button', {name:'放映个人 FPS 原型'}).click();
   assert.equal(new URL(page.url()).searchParams.get('project'), 'fps');
+  await page.locator('#editJump').click();
+  await page.locator('#film-section[open]').waitFor();
+  assert.equal(await page.locator('[data-take="2"]').getAttribute('aria-pressed'), 'true',
+    'The project clip link selects the matching film.');
+  await page.goBack();
+  await page.locator('#project-section[open]').waitFor();
   await page.reload();
   await page.locator('#inspect').click();
   assert.equal(await page.locator('#note-title').innerText(), '个人 FPS 原型');
@@ -100,9 +146,9 @@ try {
   await page.locator('#back').click();
   await page.waitForURL('**/index.html?project=fps#desk');
   assert.match(await page.locator('#hero-img').getAttribute('src'), /fps/);
-  await page.locator('.toplinks a[href="#about"]').click();
-  assert.ok(await page.getByRole('heading', {name:'教育背景'}).isVisible());
-  await page.locator('#about a[href="mechanisms.html#architecture"]').click();
+  await page.locator('.lobby-actions a[href="#about"]').click();
+  await page.getByRole('heading', {name:'教育背景'}).waitFor({state:'visible'});
+  await page.locator('#about-section a[href="mechanisms.html#architecture"]').click();
   await page.waitForURL('**/mechanisms.html#architecture');
   assert.ok(await page.locator('#architecture').isVisible());
 
