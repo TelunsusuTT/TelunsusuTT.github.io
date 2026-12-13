@@ -78,7 +78,8 @@ async function waitForProject(page, image) {
     await page.waitForFunction(name => document.querySelector('#hero-img').src.endsWith('/' + name + '.jpg'), image);
   } catch (error) {
     throw new Error('Expected ' + image + ' after touch input, showing ' +
-      await page.locator('#hero-img').getAttribute('src'), {cause:error});
+      await page.locator('#hero-img').getAttribute('src') + '; recent input: ' +
+      await page.evaluate(() => window.recentTouches.join(', ')), {cause:error});
   }
 }
 
@@ -91,6 +92,8 @@ async function selectResearch(page) {
 
 async function checkRoom(page, width) {
   await checkLayout(page, width);
+  await page.locator('#strip button').first().tap();
+  await waitForProject(page, 'office');
   await selectResearch(page);
   await page.locator('#inspect').tap();
   await page.locator('#note[open]').waitFor();
@@ -138,26 +141,47 @@ async function checkDetails(page, width) {
 
 try {
   for (const [label, device, short, long] of profiles[engine]) {
-    const context = await browser.newContext({...devices[device], viewport:{width:short, height:long},
-      reducedMotion:'reduce'});
-    const page = await context.newPage();
-    const errors = [];
-    page.on('pageerror', e => errors.push(e.message));
-    page.setDefaultTimeout(10000);
     for (const [width, height] of [[short, long], [long, short]]) {
+      const viewport = {width, height};
+      const context = await browser.newContext({...devices[device], viewport, screen:viewport,
+        reducedMotion:'reduce'});
+      await context.addInitScript(() => {
+        window.recentTouches = [];
+        for (const type of ['pointerdown','pointerup','pointercancel','click']) {
+          document.addEventListener(type, event => {
+            const button = event.target.closest?.('button, a');
+            window.recentTouches.push(type + ' ' + (button?.getAttribute('aria-label') || button?.id || event.target.tagName));
+            if (window.recentTouches.length > 6) window.recentTouches.shift();
+          }, true);
+        }
+      });
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      page.setDefaultTimeout(10000);
       const test = engine + '-' + label + '-' + width + 'x' + height;
       console.log(test);
       try {
-        // Rotate the same open page so layout and selected project have to survive resizing.
-        await page.setViewportSize({width, height});
-        if (width === short) await visit(page, 'index.html', width);
-        else await waitForProject(page, engine === 'chromium' ? 'fps' : 'research');
+        await visit(page, 'index.html', width);
         await checkRoom(page, width);
         await checkDetails(page, width);
-        if (engine === 'chromium' || width === short) {
-          await visit(page, 'index.html', width);
-          if (engine === 'chromium') await swipeToSecondProject(page);
-          else await selectResearch(page);
+        await visit(page, 'index.html', width);
+        await selectResearch(page);
+        // Keep the selected project on screen during an actual viewport rotation.
+        await page.setViewportSize({width:height, height:width});
+        await checkLayout(page, height);
+        await waitForProject(page, 'research');
+        if (engine === 'chromium') {
+          // Keep protocol-driven swipes in a separate tab from Playwright's tap
+          // sequence. Both input drivers maintain state for active touch contacts.
+          const gesture = await context.newPage();
+          try {
+            await gesture.setViewportSize({width, height});
+            await visit(gesture, 'index.html', width);
+            await swipeToSecondProject(gesture);
+          } finally {
+            await gesture.close();
+          }
         }
         assert.deepEqual(errors, []);
       } catch (error) {
@@ -171,9 +195,10 @@ try {
           await page.screenshot({path:path.join(output, test + '.png')}).catch(() => {});
         }
         throw new Error(test + ' failed at ' + page.url(), {cause:error});
+      } finally {
+        await context.close();
       }
     }
-    await context.close();
   }
 } finally {
   await browser.close();
