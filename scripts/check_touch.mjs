@@ -143,6 +143,10 @@ try {
         }
         assert.deepEqual(errors, []);
       } catch (error) {
+        if (process.env.GITHUB_ACTIONS) {
+          const reason = String(error.message).replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
+          console.error('::error title=' + test + '::' + page.url() + ' — ' + reason);
+        }
         const output = process.env.TOUCH_SCREENSHOTS;
         if (output) {
           await mkdir(output, {recursive:true});

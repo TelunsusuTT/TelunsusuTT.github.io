@@ -44,10 +44,12 @@ jobs:
       - name: Check portfolio interactions and old links
         run: NODE_PATH="$RUNNER_TEMP/portfolio-checks/node_modules" node scripts/check_pages.mjs http://127.0.0.1:4173/portfolio/
 
-      - name: Test Android touch layouts in portrait and landscape
+      - id: android
+        name: Test Android touch layouts in portrait and landscape
         run: NODE_PATH="$RUNNER_TEMP/portfolio-checks/node_modules" TOUCH_SCREENSHOTS="$RUNNER_TEMP/touch-failures" node scripts/check_touch.mjs http://127.0.0.1:4173/portfolio/ chromium
 
       - name: Test iPhone and iPad touch layouts in portrait and landscape
+        if: success() || (failure() && steps.android.outcome == 'failure')
         run: NODE_PATH="$RUNNER_TEMP/portfolio-checks/node_modules" TOUCH_SCREENSHOTS="$RUNNER_TEMP/touch-failures" node scripts/check_touch.mjs http://127.0.0.1:4173/portfolio/ webkit
 
       - name: Save screenshots of failed device checks
