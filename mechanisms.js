@@ -49,7 +49,7 @@ const presets = {clear:[320,55], path:[305,133], desk:[535,133]};
 const fixtures = [[128,21,132,63],[340,185,131,66]];
 let blocker = presets.clear.slice();
 let frame = 0;
-let dragging = false;
+let dragPointer = null;
 const distance = (a,b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
 const pointTransform = p => 'translate(' + p[0] + ' ' + p[1] + ')';
 function free(x,y) {
@@ -128,17 +128,21 @@ function showRoute() {
 }
 document.querySelectorAll('[data-block]').forEach(b=>b.addEventListener('click',()=>{blocker=presets[b.dataset.block].slice();showRoute();}));
 const map=el('map');
-el('blocker').addEventListener('pointerdown',e=>{dragging=true;map.setPointerCapture(e.pointerId);e.preventDefault();});
+el('blocker').addEventListener('pointerdown',e=>{
+  if (!e.isPrimary || e.button !== 0) return;
+  dragPointer=e.pointerId;
+  map.setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
 map.addEventListener('pointermove',e=>{
-  if(!dragging)return;
+  if(e.pointerId !== dragPointer)return;
   const matrix=map.getScreenCTM();if(!matrix)return;
   const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
   const x=Math.max(32,Math.min(568,point.x)),y=Math.max(32,Math.min(246,point.y));
   if(fixtures.some(([l,t,w,h]) => x>l-12&&x<l+w+12&&y>t-12&&y<t+h+12)) return;
   blocker=[x,y];showRoute();
 });
-map.addEventListener('lostpointercapture',()=>{dragging=false;});
-map.addEventListener('pointerup',()=>{dragging=false;});
+map.addEventListener('lostpointercapture',e=>{if(e.pointerId === dragPointer) dragPointer=null;});
 el('walk').addEventListener('click',()=>{
   cancelAnimationFrame(frame);
   const path=el('route'),length=path.getTotalLength(),begin=performance.now();

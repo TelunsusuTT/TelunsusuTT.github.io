@@ -19,6 +19,15 @@ header{padding:1.8rem 0 1.4rem}.identity{justify-content:flex-start;align-items:
 h2{font-size:1.12rem;color:var(--flame);border-top:2px solid var(--flame);padding:.55rem 0 .4rem}article{padding:.7rem 0 1rem}article+article{border-top:1px solid var(--line)}h3{font-size:1.27rem;line-height:1.4}.context{font:.81rem/1.65 var(--mono);margin:.25rem 0 .45rem}.more{font-size:.88rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.grid article+article{border:0}
 footer{border-top:1px solid var(--line);padding-top:.7rem;font-size:.88rem}footer a{overflow-wrap:anywhere}.printimage,.print-address{display:none}
 @media(max-width:590px){.grid{grid-template-columns:1fr;gap:0}.grid article+article{border-top:1px solid var(--line)}}
+@media screen and (any-pointer: coarse), screen and (max-width: 680px) {
+  .bar a, footer a, .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+  }
+  .bar, footer { row-gap: 4px; }
+}
 @page{size:A4;margin:15mm 17mm 13mm}
 @media print{
 :root{color-scheme:light;--ink:#24221f;--soft:#504b44;--flame:#92401f;--line:#c6bcb1;--bg:#fff;background:#fff;font-size:10pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0;max-width:none;font-size:10pt;background:#fff}.bar,.screen{display:none}header{padding:0 0 4mm}.identity{gap:3mm}h1{font-size:31pt}.latin{font-size:17pt}.role{font-size:13pt;margin:2mm 0 1mm}.education{margin:0}h2{font-size:12pt;padding:2mm 0 1mm}h3{font-size:13pt}.context,.more,footer{font-size:9pt}.feature{display:grid;grid-template-columns:1fr 48mm;gap:5mm;align-items:center;min-height:36mm}.feature>div{min-width:0}.printimage{display:block;margin:0;text-align:center}.printimage::before{content:"";display:block;height:28mm;background-position:center;background-repeat:no-repeat;background-size:contain}.office::before{background-image:url("media/office.jpg")}.mesh::before{background-image:url("media/research.jpg")}.printimage figcaption{font-size:8pt;color:var(--soft);margin-top:.8mm}.grid{grid-template-columns:1fr 1fr;gap:6mm}.grid article+article{border:0}article{padding:2.6mm 0 3.3mm;break-inside:avoid}.print-address{display:inline}footer{padding-top:2.5mm;gap:3mm}

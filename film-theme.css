@@ -39,3 +39,11 @@
   .film-brand { gap: 7px; }
   .film-brand span:last-child { display: none; }
 }
+
+@media (any-pointer: coarse), (max-width: 700px) {
+  .film-brand, .film-header nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}

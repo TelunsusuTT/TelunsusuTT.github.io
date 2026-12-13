@@ -31,15 +31,33 @@ jobs:
       - name: Install the browser test driver
         run: npm install --prefix "$RUNNER_TEMP/portfolio-checks" --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
 
-      - name: Test the screening room under a project URL prefix
+      - name: Install WebKit for iPhone and iPad checks
+        run: '"$RUNNER_TEMP/portfolio-checks/node_modules/.bin/playwright-core" install --with-deps webkit'
+
+      - name: Serve the built portfolio under a project URL prefix
         run: |
           mkdir -p "$RUNNER_TEMP/portfolio-preview"
           ln -s "$GITHUB_WORKSPACE/dist" "$RUNNER_TEMP/portfolio-preview/portfolio"
-          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$RUNNER_TEMP/portfolio-preview" > "$RUNNER_TEMP/portfolio-http.log" 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid"' EXIT
+          nohup python3 -m http.server 4173 --bind 127.0.0.1 --directory "$RUNNER_TEMP/portfolio-preview" < /dev/null > "$RUNNER_TEMP/portfolio-http.log" 2>&1 &
           curl --fail --silent --retry 5 --retry-connrefused http://127.0.0.1:4173/portfolio/ -o /dev/null
-          NODE_PATH="$RUNNER_TEMP/portfolio-checks/node_modules" node scripts/check_pages.mjs http://127.0.0.1:4173/portfolio/
+
+      - name: Check portfolio interactions and old links
+        run: NODE_PATH="$RUNNER_TEMP/portfolio-checks/node_modules" node scripts/check_pages.mjs http://127.0.0.1:4173/portfolio/
+
+      - name: Test Android touch layouts in portrait and landscape
+        run: NODE_PATH="$RUNNER_TEMP/portfolio-checks/node_modules" TOUCH_SCREENSHOTS="$RUNNER_TEMP/touch-failures" node scripts/check_touch.mjs http://127.0.0.1:4173/portfolio/ chromium
+
+      - name: Test iPhone and iPad touch layouts in portrait and landscape
+        run: NODE_PATH="$RUNNER_TEMP/portfolio-checks/node_modules" TOUCH_SCREENSHOTS="$RUNNER_TEMP/touch-failures" node scripts/check_touch.mjs http://127.0.0.1:4173/portfolio/ webkit
+
+      - name: Save screenshots of failed device checks
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: touch-layout-failures
+          path: ${{ runner.temp }}/touch-failures/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Stamp the verified revision
         if: github.ref == 'refs/heads/main'

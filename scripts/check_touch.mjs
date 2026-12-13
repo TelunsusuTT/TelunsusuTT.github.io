@@ -1,0 +1,158 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+
+const require = createRequire(import.meta.url);
+const { chromium, webkit, devices } = require('playwright-core');
+const base = new URL(process.argv[2]);
+const engine = process.argv[3];
+const profiles = {
+  chromium: [
+    ['compact-phone', 'Pixel 7', 320, 568],
+    ['android-phone', 'Pixel 7', 412, 915],
+  ],
+  webkit: [
+    ['iphone', 'iPhone 13', 390, 844],
+    ['ipad', 'iPad Mini', 768, 1024],
+    ['ipad-air', 'iPad Pro 11', 820, 1180],
+  ],
+};
+assert.ok(profiles[engine], 'Expected chromium or webkit.');
+const browser = engine === 'webkit' ? await webkit.launch() : await chromium.launch({channel:'chrome'});
+
+async function checkLayout(page, width) {
+  const layout = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth,
+    touch: navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches,
+  }));
+  assert.ok(layout.touch, 'Touch inputs must be enabled.');
+  assert.equal(layout.viewport, width, 'Unexpected layout viewport on ' + page.url());
+  assert.ok(layout.content <= width + 1, 'Page overflows horizontally on ' + page.url());
+}
+
+async function visit(page, route, width) {
+  const response = await page.goto(new URL(route, base).href);
+  assert.equal(response.status(), 200);
+  await checkLayout(page, width);
+}
+
+async function checkTouchTargets(page, selector) {
+  const controls = await page.locator(selector).all();
+  assert.ok(controls.length, 'Missing touch targets: ' + selector);
+  for (const control of controls) {
+    const box = await control.boundingBox();
+    assert.ok(box && box.height >= 43.9 && box.width >= 43.9,
+      'Small touch target on ' + page.url() + ': ' + (await control.getAttribute('id') || await control.textContent()));
+  }
+}
+
+// Chromium exposes native touch sequences through CDP. Both engines also exercise
+// the accessible project buttons, which do not require a swipe.
+async function swipeToSecondProject(page) {
+  await page.locator('#strip button').first().tap();
+  const frame = page.locator('#frame');
+  await frame.scrollIntoViewIfNeeded();
+  const box = await frame.boundingBox();
+  const y = Math.min(page.viewportSize().height - 4, Math.max(4, box.y + box.height / 2));
+  const session = await page.context().newCDPSession(page);
+  try {
+    for (const [index, fraction] of [0.8, 0.65, 0.5, 0.3].entries()) {
+      await session.send('Input.dispatchTouchEvent', {
+        type: index === 0 ? 'touchStart' : 'touchMove',
+        touchPoints: [{x: box.x + box.width * fraction, y}],
+      });
+    }
+    await session.send('Input.dispatchTouchEvent', {type:'touchEnd', touchPoints:[]});
+    await page.waitForFunction(() => document.querySelector('#hero-img').src.endsWith('/fps.jpg'));
+  } finally {
+    await session.detach();
+  }
+}
+
+async function checkRoom(page, width) {
+  await checkLayout(page, width);
+  if (engine === 'chromium') await swipeToSecondProject(page);
+  await page.locator('#strip button').last().tap();
+  assert.match(await page.locator('#hero-img').getAttribute('src'), /research/);
+  await page.locator('#inspect').tap();
+  assert.ok(await page.locator('#note').isVisible());
+  await page.locator('#note [data-close]').tap();
+
+  await checkTouchTargets(page, '#inspect, #cutPlay, [data-take]');
+  await page.locator('[data-take="2"]').tap();
+  await page.locator('#cutPlay').tap();
+  await page.waitForFunction(() => {
+    const clip = document.querySelector('#cutVideo');
+    return clip.loop && !clip.paused && clip.currentTime > 0;
+  });
+  await page.locator('#cutCues button').nth(1).tap();
+  assert.ok(await page.locator('#cutVideo').evaluate(clip => clip.paused));
+  const stills = page.locator('#cutStills');
+  if (await stills.getAttribute('aria-pressed') !== 'true') await stills.tap();
+  await page.locator('#cutCues button').nth(1).tap();
+  assert.match(await page.locator('#cutStill').getAttribute('src'), /fps-hit/);
+  await checkLayout(page, width);
+}
+
+async function checkDetails(page, width) {
+  await visit(page, 'mechanisms.html', width);
+  await checkTouchTargets(page, '#pan, [data-actor]');
+  await page.locator('[data-actor="npc"]').tap();
+  await page.locator('#advance').tap();
+  assert.match(await page.locator('#step').innerText(), /2 of 4/);
+
+  await visit(page, 'studies.html#research', width);
+  await checkTouchTargets(page, '#boardSlider');
+  await page.locator('#model-view summary').tap();
+  await page.locator('#rear').tap();
+  assert.match(await page.locator('#angle').innerText(), /180/);
+  await checkLayout(page, width);
+
+  await visit(page, 'brief.html', width);
+  await checkTouchTargets(page, 'a[download]');
+  await visit(page, 'english.html', width);
+  const detail = page.locator('details').last();
+  await detail.locator('summary').tap();
+  assert.ok(await detail.evaluate(el => el.open));
+  await checkLayout(page, width);
+}
+
+try {
+  for (const [label, device, short, long] of profiles[engine]) {
+    const context = await browser.newContext({...devices[device], viewport:{width:short, height:long},
+      reducedMotion:'reduce'});
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.setDefaultTimeout(10000);
+    for (const [width, height] of [[short, long], [long, short]]) {
+      const test = engine + '-' + label + '-' + width + 'x' + height;
+      console.log(test);
+      try {
+        // Rotate the same open page so layout and selected project have to survive resizing.
+        await page.setViewportSize({width, height});
+        if (width === short) await visit(page, 'index.html', width);
+        else assert.match(await page.locator('#hero-img').getAttribute('src'), /research/);
+        await checkRoom(page, width);
+        await checkDetails(page, width);
+        if (width === short) {
+          await visit(page, 'index.html', width);
+          await page.locator('#strip button').last().tap();
+        }
+        assert.deepEqual(errors, []);
+      } catch (error) {
+        const output = process.env.TOUCH_SCREENSHOTS;
+        if (output) {
+          await mkdir(output, {recursive:true});
+          await page.screenshot({path:path.join(output, test + '.png')}).catch(() => {});
+        }
+        throw new Error(test + ' failed at ' + page.url(), {cause:error});
+      }
+    }
+    await context.close();
+  }
+} finally {
+  await browser.close();
+}

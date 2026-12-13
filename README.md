@@ -17,4 +17,4 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 ## 发布与回退
 
-拉取请求运行静态构建及浏览器测试。推送或合并至 main 后，GitHub Actions 部署同一份测试产物，核对线上提交号、页面及 PDF。要恢复旧版本，在 main 上还原相应提交并推送。
+拉取请求与 main 推送均运行触屏回归。Chrome 覆盖 320 和 412 像素宽的手机，WebKit 覆盖 390 像素宽的 iPhone 和 768、820 像素宽的 iPad，每种尺寸各测横屏与竖屏。检查包含五页布局、旋转、点选项目、视频播放与定格、模型切换视角及简介展开。失败的触屏用例会阻止部署，截图可在该次 Actions 的 artifacts 中下载。推送或合并至 main 后，GitHub Actions 部署同一份测试产物，核对线上提交号、页面及 PDF。要恢复旧版本，在 main 上还原相应提交并推送。
