@@ -82,7 +82,9 @@ jobs:
             sleep 4
           done
           grep --quiet --fixed-strings --line-regexp "$GITHUB_SHA" "$RUNNER_TEMP/portfolio-revision"
-          for page in index workshop cabinet arcade lighttable press; do
+          for page in index brief workshop cabinet arcade lighttable press; do
             curl --fail --location --show-error --silent --retry 3 --max-time 20 "$base/$page.html?rev=$GITHUB_SHA" -o "$RUNNER_TEMP/portfolio-page"
             grep --quiet --ignore-case '<title>' "$RUNNER_TEMP/portfolio-page"
           done
+          curl --fail --location --show-error --silent --retry 2 --max-time 20 "$base/cheng-tan-portfolio.pdf?rev=$GITHUB_SHA" -o "$RUNNER_TEMP/portfolio-brief.pdf"
+          test "$(head -c 5 "$RUNNER_TEMP/portfolio-brief.pdf")" = "%PDF-"

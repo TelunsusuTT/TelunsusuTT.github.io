@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 EDITIONS = ("workshop", "cabinet", "arcade", "lighttable", "press")
 EDITION_PAGES = {f"{edition}.html" for edition in EDITIONS}
-PAGES = EDITION_PAGES | {"index.html", "mechanisms.html", "studies.html", "english.html"}
+PAGES = EDITION_PAGES | {"index.html", "brief.html", "mechanisms.html", "studies.html", "english.html"}
 CODE = {
     "cases.js", "case-links.js", "mechanisms.css", "mechanisms.js",
     "studies.css", "studies.js", "clippings.js", "splicer.js", "target-card.js",
@@ -32,7 +32,7 @@ def public_files():
     }
     evidence.update(f"board-{i:02d}" for i in range(1, 7))
     files = PAGES | CODE | {
-        "media/showreel.mp4", "media/evidence/portal.mp4", "media/evidence/takeover.mp4",
+        "cheng-tan-portfolio.pdf", "media/showreel.mp4", "media/evidence/portal.mp4", "media/evidence/takeover.mp4",
     }
     files.update(f"media/{name}.jpg" for name in images)
     files.update(f"media/preview-{name}.jpg" for name in EDITIONS)

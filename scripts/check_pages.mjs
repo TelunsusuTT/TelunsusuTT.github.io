@@ -33,7 +33,26 @@ try {
       'Mobile page overflows: ' + file);
   }
 
+  // Keep the recruitment brief readable when images, scripts and further network requests fail.
+  const reader = await browser.newContext({javaScriptEnabled: false, viewport: {width: 360, height: 780}});
+  const brief = await reader.newPage();
+  const briefURL = new URL('brief.html', base).href;
+  const extraRequests = [];
+  await brief.route('**/*', route => {
+    if (route.request().url() === briefURL) return route.continue();
+    extraRequests.push(route.request().url());
+    return route.abort();
+  });
+  const briefResponse = await brief.goto(briefURL);
+  assert.equal(briefResponse.status(), 200);
+  assert.equal(await brief.locator('h1').innerText(), '谭诚');
+  assert.ok(await brief.getByRole('heading', {name: '美味的同事'}).isVisible());
+  assert.equal(await brief.locator('a[download]').getAttribute('href'), 'cheng-tan-portfolio.pdf');
+  assert.deepEqual(extraRequests, [], 'The brief should display with a single request.');
+  await reader.close();
+
   await visit('index.html');
+  assert.ok(await page.locator('nav a[href="brief.html"]').isVisible());
   const editions = ['workshop', 'cabinet', 'arcade', 'lighttable', 'press'];
   for (const edition of editions) {
     const link = page.locator('a[href="' + edition + '.html"]').first();
