@@ -1,5 +1,7 @@
 # Cheng Tan · 个人主页
 
+[打开公开主页](https://telunsusutt.github.io/) · [查看发布记录](https://github.com/TelunsusuTT/TelunsusuTT.github.io/actions/workflows/pages.yml)
+
 静态个人作品网站。首页收录运动工坊、翻面标本柜、卡带主机、放映室和个人号外。项目技术笔记、实机录像、三维展示和英文简介与页面一起发布。
 
 ## 本地预览
