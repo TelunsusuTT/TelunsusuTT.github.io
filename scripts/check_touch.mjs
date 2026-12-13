@@ -34,7 +34,9 @@ async function checkLayout(page, width) {
 
 async function visit(page, route, width) {
   const response = await page.goto(new URL(route, base).href);
-  assert.equal(response.status(), 200);
+  // A repeated navigation can validate its cached document with HTTP 304 in WebKit.
+  assert.ok([200, 304].includes(response.status()), 'Unexpected HTTP status ' + response.status());
+  await page.locator('main').waitFor({state:'visible'});
   await checkLayout(page, width);
 }
 
@@ -71,13 +73,19 @@ async function swipeToSecondProject(page) {
   }
 }
 
+async function selectResearch(page) {
+  const project = page.locator('#strip button').last();
+  await project.scrollIntoViewIfNeeded();
+  await project.tap();
+  await page.waitForFunction(() => document.querySelector('#hero-img').src.endsWith('/research.jpg'));
+}
+
 async function checkRoom(page, width) {
   await checkLayout(page, width);
   if (engine === 'chromium') await swipeToSecondProject(page);
-  await page.locator('#strip button').last().tap();
-  assert.match(await page.locator('#hero-img').getAttribute('src'), /research/);
+  await selectResearch(page);
   await page.locator('#inspect').tap();
-  assert.ok(await page.locator('#note').isVisible());
+  await page.locator('#note[open]').waitFor();
   await page.locator('#note [data-close]').tap();
 
   await checkTouchTargets(page, '#inspect, #cutPlay, [data-take]');
@@ -115,6 +123,7 @@ async function checkDetails(page, width) {
   await visit(page, 'english.html', width);
   const detail = page.locator('details').last();
   await detail.locator('summary').tap();
+  await page.locator('details[open]').last().waitFor();
   assert.ok(await detail.evaluate(el => el.open));
   await checkLayout(page, width);
 }
@@ -139,7 +148,7 @@ try {
         await checkDetails(page, width);
         if (width === short) {
           await visit(page, 'index.html', width);
-          await page.locator('#strip button').last().tap();
+          await selectResearch(page);
         }
         assert.deepEqual(errors, []);
       } catch (error) {

@@ -78,8 +78,8 @@ html:has(dialog[open]){overflow:hidden}
   .note-actions{flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 13px;margin-top:9px}
   .note-actions .infoButton,.note-actions .dive{margin-top:0;min-height:44px}
   .toplinks .contact-nav{display:none}
-  .filmstrip{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
-  .film{scroll-snap-align:center}
+  .filmstrip{overscroll-behavior-x:contain}
+  .film{touch-action:manipulation}
   .cut-controls small{width:100%;margin-left:0}
   .cut-controls small:empty{display:none}
 }
