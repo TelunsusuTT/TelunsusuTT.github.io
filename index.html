@@ -123,33 +123,53 @@ html:has(dialog[open]){overflow:hidden}
 @media (max-width:480px) {
   .filmstrip{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+.intro{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding-bottom:clamp(15px,2vw,30px)}
+.intro-text{max-width:37rem}.intro-text h2{font-size:clamp(20px,2vw,29px);letter-spacing:0}
+.filmlabel{padding-top:12px;border-top:1px solid var(--line);margin-top:4px}
+.filmstrip{margin-bottom:13px}.film img{aspect-ratio:4.5}.film b{padding-block:5px}
+.case-entry{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--flame);color:#191713;border:1px solid var(--flame);padding:7px 12px;min-height:44px;font-weight:650;font-size:15px;text-decoration:none}
+.case-entry:hover,.case-entry:focus-visible{background:#ffad88;color:#151513}
+.note-actions{margin-top:10px;gap:6px}.note-actions .infoButton,.note-actions .dive{margin:0}.note-actions .infoButton{min-height:44px}.paper .case-entry{margin-top:15px}
+.bio{border-top:1px solid var(--line);grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(25px,6vw,90px)}
+.personal .personal-lead{font:500 clamp(18px,1.45vw,22px)/1.75 var(--sans);color:var(--ink);margin-bottom:10px}
+.personal h3,.experience h3{font-size:20px;letter-spacing:0}.personal h3{margin:25px 0 7px}
+.education-list{margin:0}.education-list div+div{margin-top:10px}.education-list dt,.experience h4{font-size:17px;font-weight:640}.education-list dd{color:var(--soft);line-height:1.65;font-size:15px;margin:2px 0}
+.experience-list{margin:12px 0 0;padding:0;list-style:none}.experience-list li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:5.4rem 1fr;gap:6px}.experience-list time{font:14px/1.7 var(--mono);color:var(--flame)}.experience-list h4{margin:0 0 4px}.experience-list p{line-height:1.7}.experience-list a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#ffc0a4;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.contact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 17px}.contact-actions button{min-height:44px;border:1px solid var(--line);padding:4px 10px}.contact-actions [role=status]{color:var(--soft);font-size:14px}.contact-actions :empty{display:none}
+@media(max-width:680px){
+ .top{display:flex;flex-wrap:wrap;gap:0 8px;padding-block:4px}.toplinks{justify-content:flex-start;gap:0 4px}.toplinks a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}.toplinks .contact-nav{display:inline-flex}
+ .intro{padding:22px 0 14px}.intro-text{margin-top:12px}.film{padding-bottom:6px}.film img{aspect-ratio:3.5}.film b{font-size:13px;line-height:1.3}
+ .filmlabel span{max-width:59%;text-align:right;line-height:1.45}.note-actions{gap:0 12px}.experience{margin-top:25px}.experience-list li{grid-template-columns:4rem 1fr}.contact-actions{max-width:100%}
+}
+
 noscript a{color:var(--flame)}
 </style>
-<noscript><style>.take-buttons,.cut-console,.transport,.filmstrip,.filmlabel,#inspect,#editJump{display:none}</style></noscript>
+<noscript><style>.take-buttons,.cut-console,.transport,.filmstrip,.filmlabel span,#inspect,#editJump{display:none}</style></noscript>
 </head>
 <body>
-<a class="skip" href="#desk">跳到项目放映台</a>
+<a class="skip" href="#projects">跳到作品选择</a>
 <div class="wrap">
 <header class="top">
 <a class="owner" href="#start" aria-label="谭诚的放映室，回到顶部"><span class="iris" aria-hidden="true"></span><strong>谭诚</strong><span>Cheng Tan</span></a>
-<nav class="toplinks" aria-label="主导航"><a href="#about">关于我</a><a class="contact-nav" href="#contact">联系</a><a class="overview" href="brief.html">中文速览</a><a class="english-link" lang="en" href="english.html" aria-label="Read my profile in English">English</a></nav>
+<nav class="toplinks" aria-label="主导航"><a href="#projects">作品</a><a href="#about">关于我</a><a class="contact-nav" href="#contact">联系</a><a class="overview" href="brief.html">中文速览</a><a class="english-link" lang="en" href="english.html" aria-label="Read my profile in English">English</a></nav>
 </header>
 <main id="start">
 <section class="intro" aria-labelledby="page-name">
-<div><p class="unit">Cheng Tan’s portfolio</p><h1 id="page-name" class="heroTitle" lang="en">Screening <i>Room</i></h1></div>
-<div class="intro-text"><h2>谭诚的项目放映室</h2><p>我做游戏客户端，也研究三维资产生成。这里收录了我的游戏、渲染和研究作品。</p></div>
+<div><p class="unit">谭诚 · Cheng Tan</p><h1 id="page-name" class="heroTitle" lang="en">Screening <i>Room</i></h1></div>
+<div class="intro-text"><h2>游戏客户端开发与计算机图形学</h2><p>我是谭诚，本科在帝国理工读机械工程，随后在同校学习计算机。我为游戏里的角色写运动与交互逻辑，也研究怎样把一张图变成可以绕着看的三维模型。</p></div>
 </section>
+<div class="filmlabel" id="projects"><h2>选择作品</h2><span class="strip-help">点选底片，查看项目与我的贡献</span><span class="touch-help">点选作品，也可左右滑动画面</span></div>
+<nav class="filmstrip" id="strip" aria-label="项目画面选择"></nav>
+<noscript><div class="fallback-links"><a href="mechanisms.html">美味的同事</a><a href="studies.html#fps">个人 FPS 原型</a><a href="studies.html#bronze">青铜推演</a><a href="studies.html#ray">GPU 光线追踪</a><a href="studies.html#research">单图三维重建</a></div></noscript>
 <section class="deck" id="desk" aria-label="交互项目放映台">
 <div class="deckbar"><span><i class="frameicon" aria-hidden="true"></i> PROJECT MONITOR</span><span class="readout" id="readout">STILL 01 / 05</span></div>
 <div class="projection">
 <figure class="frame" id="frame"><img id="hero-img" src="media/office.jpg" alt="《美味的同事》项目画面"><div class="frametop" aria-hidden="true"><span id="sceneType">UNITY · GAMEPLAY</span><span class="cross"></span></div><figcaption class="frametext"><small id="english" lang="en">DELICIOUS COWORKERS</small><h2 id="title">美味的同事</h2></figcaption></figure>
-<aside class="notes"><div class="notehead">PROJECT NOTES</div><p id="role" class="role">2026 夏 · 西山居 SEED 游戏开发实习</p><h3 id="theme">让水下角色动起来</h3><p id="synopsis" class="synopsis">三周里，我与四名策划、两位程序同伴制作了一个水下办公室。我负责角色控制、同事导航、传送与爆破技能，以及水下画面效果。</p><div class="note-actions"><button type="button" class="infoButton" id="inspect"><span class="plus" aria-hidden="true">＋</span>制作手记</button><a id="editJump" class="dive" href="#cutArea">看实机片段</a><a id="dive" class="dive" href="mechanisms.html">拆解角色系统</a></div></aside>
+<aside class="notes"><div class="notehead">PROJECT NOTES</div><p id="role" class="role">2026 夏 · 西山居 SEED 游戏开发实习</p><h3 id="theme">让水下角色动起来</h3><p id="synopsis" class="synopsis">三周里，我与四名策划、两位程序同伴制作了一个水下办公室。我负责角色控制、同事导航、传送与爆破技能，以及水下画面效果。</p><div class="note-actions"><a id="dive" class="case-entry" href="mechanisms.html">进入项目详解 <span aria-hidden="true">↗</span></a><button type="button" class="infoButton" id="inspect">我的贡献</button><a id="editJump" class="dive" href="#cutArea">看实机片段</a></div></aside>
 </div>
-<div class="transport"><button type="button" id="advance" class="play" aria-pressed="false"><span class="triangle" aria-hidden="true"></span><span id="playLabel">自动放映</span></button><label class="ruler"><span class="sr">拖动切换项目画面</span><input id="scrub" type="range" min="1" max="5" step="1" value="1"></label><span class="chapter-count" id="counter" aria-hidden="true">01 / 05</span><button type="button" class="clip" id="showFilm"><span class="filmicon" aria-hidden="true"></span>实机短片</button></div>
+<div class="transport"><button type="button" id="advance" class="play" aria-pressed="false"><span class="triangle" aria-hidden="true"></span><span id="playLabel">自动放映</span></button><label class="ruler"><span class="sr">拖动切换项目画面</span><input id="scrub" type="range" min="1" max="5" step="1" value="1"></label><span class="chapter-count" id="counter" aria-hidden="true">01 / 05</span><button type="button" class="clip" id="showFilm"><span class="filmicon" aria-hidden="true"></span>实机精选</button></div>
 </section>
-<div class="filmlabel"><h2>项目底片</h2><span class="strip-help">点选底片或拖动播放头</span><span class="touch-help">轻点底片或左右滑动画面</span></div>
-<nav class="filmstrip" id="strip" aria-label="项目画面选择"></nav>
-<noscript><div class="fallback-links"><a href="mechanisms.html">美味的同事</a><a href="studies.html#fps">个人 FPS</a><a href="studies.html#bronze">青铜推演</a><a href="studies.html#ray">GPU 光线追踪</a><a href="studies.html#research">单图三维生成</a></div></noscript>
 <section class="cut-area" id="cutArea" aria-labelledby="cutTitle">
 <div class="cut-heading"><div class="unit">SCREENING NOTES</div><h2 id="cutTitle">实机片段</h2></div>
 <div class="take-buttons" role="group" aria-label="选择实机片段">
@@ -167,13 +187,25 @@ noscript a{color:var(--flame)}
 <noscript><a class="dive" href="media/evidence/takeover.mp4">播放吞食片段</a><a class="dive" href="media/evidence/portal.mp4">播放传送片段</a><a class="dive" href="media/evidence/fps-play.mp4">播放 FPS 片段</a><a class="dive" href="media/evidence/board-play.mp4">播放棋盘片段</a></noscript>
 </section>
 <section id="about" class="bio" aria-labelledby="bio-title">
-<div><div class="unit">Behind the work</div><h2 id="bio-title">关于谭诚</h2><p>我在帝国理工学院从机械工程转入计算机科学。在游戏团队里，我做过水下角色的运动与碰撞，也把消除玩法从白模带入正式工程。在硕士项目中，我把注意力转向单张图像可以生成怎样的三维表面。</p></div>
-<div class="credits"><div class="creditrow"><small>2025–2026</small><div><b>帝国理工学院 · 计算机科学硕士项目</b><p>学习计算机图形学、视觉和机器学习，研究单图到带纹理三维资产的生成流程。</p></div></div><div class="creditrow"><small>2022–2025</small><div><b>帝国理工学院 · 机械工程本科</b><p>一等荣誉学位。曾任机械工程系学生大使，为中学生和家长介绍专业与校园生活。</p></div></div><div class="creditrow"><small>2025</small><div><b>汇丰 · 软件工程实习生</b><p>在客服中后台项目中用 Java 实现业务校验，用 SQL 核对数据，并维护 JUnit 测试。</p></div></div></div>
+<div class="personal"><div class="unit" lang="en">Behind the work</div><h2 id="bio-title">关于谭诚</h2>
+<p class="personal-lead">写角色控制器时，我会让蝠鲼反复贴着同一张办公桌游过去，看它在哪个角度卡住。做三维重建时，我会把角色转到背面，检查正面图看不到的发束。</p>
+<p>我喜欢能亲手验证的技术问题。项目笔记里保留了实机片段、角色指令的执行过程，以及同一视角下两种网格的对照，你可以自己试一遍。</p>
+<h3>教育背景</h3>
+<dl class="education-list"><div><dt>帝国理工学院 · 计算机硕士项目</dt><dd>2025–2026 · 学习计算机图形学、计算机视觉与软件系统工程，个人项目研究单图三维重建。</dd></div>
+<div><dt>帝国理工学院 · 机械工程本科</dt><dd>2022–2025 · 一等荣誉学位。</dd></div></dl>
+<h3>课堂之外</h3><p>担任机械工程系学生大使时，我在开放日带中学生和家长参观，介绍专业和校园生活。在帝国学联事业部担任副部长期间，我也参与中英科技峰会和招聘会，负责企业对接与会议调度。</p>
+</div>
+<div class="experience"><h3>项目与实习经历</h3><ol class="experience-list">
+<li><time>2026 夏</time><div><h4>西山居 SEED · 游戏开发</h4><p>和四名策划、两位程序同伴用三周完成《美味的同事》可玩 Demo。我负责蝠鲼与同事的角色控制、同事导航、传送与爆破技能，以及水下相机效果。</p><a href="mechanisms.html#architecture">看角色指令如何变成动作 <span aria-hidden="true">↗</span></a></div></li>
+<li><time>2026</time><div><h4>帝国理工学院 · 三维资产研究</h4><p>我通过显式网格连接 TRELLIS.2 与 MV-Adapter，将六个视角融合为 UV 纹理。重网格能接起一部分断开的发束，也可能让细薄的花瓣粘连。</p><a href="studies.html#research">比较同一视角下的两种网格 <span aria-hidden="true">↗</span></a></div></li>
+<li><time>2025 夏</time><div><h4>汇丰 · 软件工程</h4><p>在银行客服中后台项目中，我用 Java 实现业务校验，用 SQL 核对数据，并维护相应的 JUnit 测试。</p></div></li>
+<li><time>2024 夏</time><div><h4>祖龙娱乐 · 游戏开发</h4><p>我为《龙族：卡塞尔之门》的限时活动做了 Unity 棋盘白模，随后参与 UE4 与 UnLua 正式工程的玩法逻辑和测试。</p><a href="studies.html#bronze">看一次滑动如何触发消行 <span aria-hidden="true">↗</span></a></div></li>
+</ol></div>
 </section>
 </main>
-<footer class="contact" id="contact"><h2>联系谭诚</h2><a class="email" href="mailto:tancheng2021@163.com">tancheng2021@163.com</a></footer>
+<footer class="contact" id="contact"><h2>联系谭诚</h2><div class="contact-actions"><a class="email" href="mailto:tancheng2021@163.com">tancheng2021@163.com</a><button type="button" id="copy-email" hidden>复制邮箱</button><span id="copy-status" role="status"></span></div></footer>
 </div>
-<dialog id="note" aria-labelledby="note-title"><div class="dialogbar"><span>PRODUCTION NOTES</span><button type="button" class="close" data-close>关闭</button></div><article class="paper"><div class="unit" id="note-role"></div><h2 id="note-title"></h2><h3 id="note-head-1"></h3><p id="note-p-1"></p><h3 id="note-head-2"></h3><p id="note-p-2"></p><span class="technical" id="tech"></span></article></dialog>
+<dialog id="note" aria-labelledby="note-title"><div class="dialogbar"><span>我的贡献 <span lang="en">/ PRODUCTION NOTES</span></span><button type="button" class="close" data-close>关闭</button></div><article class="paper"><div class="unit" id="note-role"></div><h2 id="note-title"></h2><h3 id="note-head-1"></h3><p id="note-p-1"></p><h3 id="note-head-2"></h3><p id="note-p-2"></p><span class="technical" id="tech"></span><a class="case-entry" id="note-detail" href="mechanisms.html">进入项目详解 ↗</a></article></dialog>
 <dialog id="cinema" aria-label="游戏实机精选短片"><div class="dialogbar"><span>游戏实机精选短片</span><button type="button" class="close" data-close>关闭</button></div><video id="reel" src="media/showreel.mp4" controls playsinline preload="none" aria-label="游戏实机精选短片"></video></dialog>
 <p class="sr" aria-live="polite" id="announce"></p>
 <script src="case-links.js"></script><script>
@@ -187,7 +219,7 @@ const shots = [
     tech:'Unity 2022 · C# · NavMesh · Built-in Render Pipeline'
   },
   {
-    name:'第一人称原型',file:'fps',alt:'独立 FPS Demo 的第一人称实机画面',english:'First Person Prototype',type:'Unity · Prototype',
+    name:'个人 FPS 原型',file:'fps',alt:'独立 FPS Demo 的第一人称实机画面',english:'First Person Prototype',type:'Unity · Prototype',
     role:'2026 春 · 独立开发',theme:'一次开火的反馈',
     summary:'我独立制作了一个小型 FPS Demo。玩家可以移动、瞄准和开火，敌人会判断视野与遮挡，在巡逻和追击之间切换。',
     heads:['让准星和枪口对准同一处','让下一次开火复用对象'],
@@ -211,7 +243,7 @@ const shots = [
     tech:'GLSL ES · GPU · ShaderLabWeb'
   },
   {
-    name:'单图三维生成',file:'research',alt:'研究项目中的人鱼三维重建正面视图',english:'Image to 3D',type:'Research · 3D Assets',
+    name:'单图三维重建',file:'research',alt:'研究项目中的人鱼三维重建正面视图',english:'Image to 3D',type:'Research · 3D Assets',
     role:'2026 · 计算机科学硕士研究项目',theme:'从一张图到立体表面',
     summary:'我把 TRELLIS.2 的形状生成与 MV-Adapter 的外观生成连接起来，研究输入图案的保留、表面连续性和薄结构之间的取舍。',
     heads:['让形状和外观使用同一套几何条件','观察重新构建表面的代价'],
@@ -234,14 +266,19 @@ const buttons = shots.map((s,i) => {
 function select(i, announce=false) {
   const changed=current!==-1 && i!==current;
   current=i; el('editJump').hidden=i>2; const s=shots[i]; const serial=String(i+1).padStart(2,'0');
-  el('frame').classList.toggle('whole-model',s.file==='research'); linkCase(el('dive'),caseOrder[i]); el('hero-img').src='media/'+s.file+'.jpg'; el('hero-img').alt=s.alt;
+  el('frame').classList.toggle('whole-model',s.file==='research'); linkCase(el('dive'),caseOrder[i]); el('note-detail').href=el('dive').href; el('hero-img').src='media/'+s.file+'.jpg'; el('hero-img').alt=s.alt;
   for (const [id,t] of Object.entries({title:s.name,english:s.english.toUpperCase(),sceneType:s.type.toUpperCase(),role:s.role,theme:s.theme,synopsis:s.summary,readout:'STILL '+serial+' / 05',counter:serial+' / 05'})) el(id).textContent=t;
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
   el('scrub').value=i+1; el('scrub').setAttribute('aria-valuetext',s.name+'，第 '+(i+1)+' 个项目');
   if(changed){el('frame').classList.remove('change'); void el('frame').offsetWidth; el('frame').classList.add('change');}
   const rail=el('strip'), b=buttons[i], bounds=rail.getBoundingClientRect(), frame=b.getBoundingClientRect();
   if (frame.left < bounds.left || frame.right > bounds.right) rail.scrollLeft += frame.left-bounds.left-(bounds.width-frame.width)/2;
-  if(announce) el('announce').textContent='当前放映，'+s.name;
+  if (announce) {
+    const url = new URL(location.href);
+    url.searchParams.set('project', caseOrder[i]);
+    history.replaceState(history.state, '', url);
+    el('announce').textContent = '当前放映，' + s.name;
+  }
 }
 // A horizontal touch gesture changes the projected shot. Vertical panning and pinch zoom stay native.
 const projectionFrame = el('frame');
@@ -274,7 +311,7 @@ el('advance').addEventListener('click',()=>{
   timer=setInterval(()=>select((current+1)%shots.length,true),6500);
   el('advance').setAttribute('aria-pressed','true'); el('playLabel').textContent='暂停放映'; el('advance').firstElementChild.className='paused';
 });
-el('scrub').addEventListener('input',e=>{stop(); select(Number(e.target.value)-1);});
+el('scrub').addEventListener('input',e=>{stop(); select(Number(e.target.value)-1,true);});
 el('strip').addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
   e.preventDefault();stop();
@@ -297,5 +334,18 @@ document.querySelectorAll('dialog').forEach(d=>{
 });
 el('cinema').addEventListener('close',()=>el('reel').pause());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+window.addEventListener('popstate', () => { stop(); select(initialCase()); });
+const copyButton = el('copy-email');
+if (navigator.clipboard?.writeText) {
+  copyButton.hidden = false;
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector('.email').textContent.trim());
+      el('copy-status').textContent = '邮箱已复制';
+    } catch {
+      el('copy-status').textContent = '可长按或选中上方邮箱复制';
+    }
+  });
+}
 select(initialCase());
 </script><script src="splicer.js"></script></body></html>

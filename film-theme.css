@@ -47,3 +47,14 @@
     align-items: center;
   }
 }
+
+.case-exit {
+  display:flex; justify-content:space-between; align-items:stretch; gap:6px 20px; flex-wrap:wrap;
+  margin-top:clamp(24px,4vw,48px); padding-top:12px; border-top:1px solid var(--film-rule);
+}
+.case-exit a {
+  display:inline-flex; align-items:center; min-height:44px; gap:8px;
+  font:550 15px/1.5 var(--film-sans); color:var(--film-muted); text-decoration:none;
+}
+.case-exit a:last-child { color:var(--film-orange); }
+.case-exit a:hover,.case-exit a:focus-visible { text-decoration:underline; text-underline-offset:4px; }

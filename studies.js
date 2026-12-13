@@ -1,11 +1,29 @@
 const el=id=>document.getElementById(id);
-function setNavigation(){
- const project=location.hash.slice(1);
- const active=['research','fps','bronze','ray'].includes(project)?project:'research';
- el('back').href='index.html?project='+active;
- document.querySelectorAll('.rail a[href^="#"]').forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+active)));
+const projectLinks = Array.from(document.querySelectorAll('.rail a[href^="#"]'));
+const projectSections = projectLinks.map(link => el(link.hash.slice(1)));
+
+function showProject(moveFocus = false) {
+  const target = el(location.hash.slice(1));
+  const section = target?.closest('main > section') || el('research');
+  const currentLink = projectLinks[projectSections.indexOf(section)];
+  const heading = section.querySelector('h1');
+  for (const item of projectSections) item.hidden = item !== section;
+  for (const link of projectLinks) {
+    if (link === currentLink) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.title = currentLink.textContent + ' · 项目笔记 · 谭诚';
+  el('back').href = 'index.html?project=' + section.id + '#desk';
+  if (moveFocus) {
+    heading.focus({preventScroll:true});
+    if (target && target !== section) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
 }
-setNavigation();window.addEventListener('hashchange',setNavigation);
+
+document.querySelector('main').classList.add('project-reader');
+showProject();
+window.addEventListener('hashchange', () => showProject(true));
 
 function buildSequence({parent,image,caption,frames}){
  const controls=el(parent);

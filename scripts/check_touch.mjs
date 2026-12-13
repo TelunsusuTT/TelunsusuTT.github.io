@@ -122,8 +122,9 @@ async function checkDetails(page, width) {
   await page.locator('#advance').tap();
   assert.match(await page.locator('#step').innerText(), /2 of 4/);
 
-  await visit(page, 'studies.html#research', width);
+  await visit(page, 'studies.html#bronze', width);
   await checkTouchTargets(page, '#boardSlider');
+  await page.locator('.rail a[href="#research"]').tap();
   await page.locator('#model-view summary').tap();
   await page.locator('#rear').tap();
   assert.match(await page.locator('#angle').innerText(), /180/);

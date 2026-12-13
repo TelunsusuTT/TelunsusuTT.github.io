@@ -13,7 +13,7 @@
 .bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 0;font-size:.9rem}.brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);font-weight:670;text-decoration:none}.iris{width:28px;height:28px;background:repeating-conic-gradient(from -10deg,var(--flame) 0 41deg,transparent 42deg 59deg);border:1px solid var(--flame);border-radius:50%;position:relative;box-shadow:inset 0 0 0 2px var(--bg);flex:none}.iris:after{content:"";position:absolute;inset:7px;background:var(--bg);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
 
 *{box-sizing:border-box}body{max-width:58rem;margin:auto;padding:1.3rem clamp(1.1rem,5vw,4rem) 2rem}a{color:var(--flame);text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
-nav,.identity,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}nav{padding-bottom:1.1rem;font-size:.91rem;border-bottom:1px solid var(--line)}nav a:last-child{font-weight:650}
+nav,.identity,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}nav{padding-bottom:1.1rem;font-size:.91rem;border-bottom:1px solid var(--line)}.bar-links{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1rem}.bar-links a:last-child{font-weight:650}
 header{padding:1.8rem 0 1.4rem}.identity{justify-content:flex-start;align-items:baseline;gap:.65rem}h1,h2,h3,p{margin:0}h1{font:700 clamp(2.6rem,7vw,4rem)/1.15 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.04em}.latin{font:italic 1.55rem/1.1 Georgia,serif;color:var(--flame)}
 .role{font-size:1.23rem;color:var(--flame);font-weight:650;margin:.55rem 0 .3rem}.intro,.context{color:var(--soft)}.education{margin:.2rem 0 0}
 h2{font-size:1.12rem;color:var(--flame);border-top:2px solid var(--flame);padding:.55rem 0 .4rem}article{padding:.7rem 0 1rem}article+article{border-top:1px solid var(--line)}h3{font-size:1.27rem;line-height:1.4}.context{font:.81rem/1.65 var(--mono);margin:.25rem 0 .45rem}.more{font-size:.88rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.grid article+article{border:0}
@@ -35,12 +35,12 @@ footer{border-top:1px solid var(--line);padding-top:.7rem;font-size:.88rem}foote
 </style>
 </head>
 <body>
-<nav class="bar" aria-label="作品导航"><a class="brand" href="index.html"><span class="iris" aria-hidden="true"></span>返回放映室</a><a href="cheng-tan-portfolio.pdf" download="谭诚-作品速览.pdf">下载单页 PDF</a></nav>
+<nav class="bar" aria-label="作品导航"><a class="brand" href="index.html"><span class="iris" aria-hidden="true"></span>放映室首页</a><div class="bar-links"><a href="index.html#about">关于谭诚</a><a href="#contact">联系</a><a href="cheng-tan-portfolio.pdf" download="谭诚-作品速览.pdf">下载单页 PDF</a></div></nav>
 <header>
 <div class="identity"><h1>谭诚</h1><span class="latin" lang="en">Cheng Tan</span></div>
 <p class="role">游戏客户端开发与计算机图形学</p>
-<p class="education">帝国理工学院 · 机械工程本科（一等荣誉），计算机硕士项目</p>
-<p class="intro">我开发游戏里的角色运动、导航和交互反馈，也研究从单张图像生成带纹理的三维资产。</p>
+<p class="education">帝国理工学院 · 机械工程本科（一等荣誉，2022–2025） · MSc Computing（2025–2026）</p>
+<p class="intro">机械工程本科期间，我在祖龙娱乐实习，用 Unity 把策划的棋盘规则做成可玩的白模。在计算机硕士阶段，我学习图形学和计算机视觉，研究怎样从单图生成带纹理的模型。做游戏时，我最常处理的是角色移动、碰撞与命中反馈。</p>
 </header>
 <main>
 <section aria-labelledby="selected"><h2 id="selected">代表作品</h2>
@@ -48,7 +48,7 @@ footer{border-top:1px solid var(--line);padding-top:.7rem;font-size:.88rem}foote
 <h3>美味的同事</h3><p class="context">西山居 SEED · 2026 年夏 · Unity / C#</p>
 <p>我们用三周完成了一款水下办公室游戏的 Windows Demo，团队有四名策划和三名程序。我负责玩家和同事的角色控制、同事导航、传送与爆破技能，以及水下相机效果。</p>
 <p>蝠鲼的翼尖容易卡在桌边。我用角色控制器处理日常贴墙滑动，传送前再检查整个身体能否落在出口。</p>
-<a class="more" href="https://telunsusutt.github.io/mechanisms.html">操作角色与导航试验</a></div>
+<a class="more" href="https://telunsusutt.github.io/mechanisms.html">查看角色控制与导航拆解</a></div>
 <figure class="printimage office"><figcaption>团队 Demo · 水下办公室实机</figcaption></figure></article>
 <article class="feature"><div>
 <h3>单图三维重建</h3><p class="context">帝国理工学院 · 个人计算机硕士项目 · 2026</p>
@@ -58,9 +58,12 @@ footer{border-top:1px solid var(--line);padding-top:.7rem;font-size:.88rem}foote
 <figure class="printimage mesh"><figcaption>人鱼样本 · 题材来自 TRELLIS.2 图库</figcaption></figure></article>
 </section>
 <section aria-labelledby="other"><h2 id="other">其他项目与经历</h2><div class="grid">
-<article><h3>第一人称射击原型</h3><p class="context">个人项目 · Unity / C# · 2026</p><p>我实现移动、瞄准、敌人感知与实体弹。枪口光在开火时响应，弹体击中可受伤目标后才显示命中标记。</p><a class="more" href="https://telunsusutt.github.io/studies.html#fps">查看项目记录</a></article>
+<article><h3>第一人称射击原型</h3><p class="context">个人项目 · Unity / C# · 2026</p><p>我实现移动、瞄准、敌人感知与实体弹。枪口光在开火时响应，弹体击中可受伤目标后才显示命中标记。</p><a class="more" href="https://telunsusutt.github.io/studies.html#fps">回看瞄准、开火与命中</a></article>
 <article><h3>青铜推演</h3><p class="context">祖龙娱乐 · 游戏开发实习 · 2024</p><p>我用 Unity 白模验证 9 × 9 棋盘的横移、消行、下落和补行，再参与 UE4 与 UnLua 正式工程的玩法实现和测试。</p><a class="more" href="https://telunsusutt.github.io/studies.html#bronze">查看棋盘回放</a></article>
-</div><article><h3>软件工程实习</h3><p class="context">汇丰 · 2025</p><p>用 Java 实现业务校验，用 SQL 核对数据，并维护 JUnit 测试。</p></article></section>
+</div><div class="grid">
+<article><h3>软件工程实习</h3><p class="context">汇丰 · 2025</p><p>在客服中后台系统中，我用 Java 实现业务校验、用 SQL 核对数据，并编写和维护 JUnit 测试。</p></article>
+<article><h3>校园经历</h3><p class="context">帝国理工学院 · 学生大使与学联</p><p>我在开放日带中学生和家长参观校园、介绍机械工程专业，也在学联参与筹办中英科技峰会和企业参访，负责企业对接与日程协调。</p></article>
+</div></section>
 </main>
-<footer><a href="mailto:tancheng2021@163.com">tancheng2021@163.com</a><a href="https://telunsusutt.github.io/"><span class="screen">打开完整互动作品集</span><span class="print-address">telunsusutt.github.io</span></a></footer>
+<footer id="contact" aria-label="联系方式"><a href="mailto:tancheng2021@163.com">tancheng2021@163.com</a><a href="https://telunsusutt.github.io/"><span class="screen">打开完整互动作品集</span><span class="print-address">telunsusutt.github.io</span></a></footer>
 </body></html>

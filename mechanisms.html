@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171715"><title>一只蝠鲼如何上班 · 美味的同事 · 谭诚</title><link rel="stylesheet" href="mechanisms.css"><link rel="stylesheet" href="film-theme.css"><script src="mechanisms.js" defer></script></head>
 <body><a class="skip" href="#architecture">跳至技术骨架</a>
-<header class="film-header"><a class="film-brand" href="index.html"><span class="film-iris" aria-hidden="true"></span>谭诚 <span lang="en">Cheng Tan</span></a><nav aria-label="页面导航"><a id="back" href="index.html?project=coworkers">返回放映室</a><a href="brief.html">作品速览</a><a href="english.html" lang="en">English</a></nav></header>
+<header class="film-header"><a class="film-brand" href="index.html"><span class="film-iris" aria-hidden="true"></span>谭诚 <span lang="en">Cheng Tan</span></a><nav aria-label="页面导航"><a id="back" href="index.html?project=coworkers#desk">返回放映室</a><a href="index.html#about">关于谭诚</a><a href="english.html" lang="en">English</a></nav></header>
 <main>
 <section class="cover"><div class="inner opening"><div class="title"><div class="eyebrow">SEASUN SEED / GAMEPLAY</div><h1 lang="en">Delicious<br><i>Coworkers.</i></h1><h2 class="film-name">美味的同事</h2><p>在西山居 SEED 的《美味的同事》里，我负责让一只宽翼蝠鲼游过桌边，让同事找到工位，也让水面的光留在地板上。</p><nav class="jump" aria-label="案例章节"><a href="#architecture">角色骨架</a><a href="#navigation">同事导航</a><a href="#water">水下焦散</a><a href="#ability">技能现场</a></nav></div>
 <figure class="hero-shot"><img src="media/keyart.jpg" alt="团队制作的美味的同事游戏主画面，蝠鲼经理坐在餐桌前"><figcaption><span>西山居 SEED · 团队主视觉</span><span>2026.07–08</span></figcaption></figure></div></section>
@@ -28,6 +28,9 @@
 <div class="gate"><figure><img id="gate-image" src="media/mechanisms/approach.jpg" alt="实机录像中，玩家接近蓝色办公室里的传送端点"><figcaption id="gate-caption">团队实机录像 · 00:56 · 接近端点</figcaption></figure><div><div class="eyebrow">PORTAL CHECK</div><h3>出口占位试验</h3><label class="check"><input id="occupied" type="checkbox">让同事占住出口</label><button class="action" id="teleport">尝试传送</button><p id="result" role="status">入口就绪。可以直接传送，也可以先把同事放在出口。</p><small>实机帧记录成功传送。占位反馈依据实现逻辑重建。</small></div></div>
 <details><summary>另一个技能如何选墙？</summary><p>爆破技能用角色前方的 OverlapBox 找到可作用的内墙。同一面墙可能有多个子碰撞体，我按墙体根节点去重，按距离排序，最多选取四面。成功后关闭墙体对象、播放效果并发布事件。</p></details></section>
 <section class="conclusion"><div class="inner module"><div class="sectionhead"><div class="eyebrow">HANDOFF & PLAYTEST</div><h2>工作中的同事被吞掉后。</h2><p>这个场景需要几个模块一起收尾。我负责同事一侧停止决策、工作和导航，清理碰撞与角色；技能奖励和任务归属由队友的系统承接。交付前，我们手动跑过工作中吞食、多人同场，以及读条和搬运两类工作。</p></div><div class="film-pair"><figure><img loading="lazy" src="media/mechanisms/contact.jpg" alt="玩家在办公室内靠近同事的实机画面"><figcaption>实机画面 · 00:36 · 玩家与同事接触</figcaption></figure><figure><img loading="lazy" src="media/mechanisms/inherited.jpg" alt="接触后的实机画面，显示玩家获得同事能力"><figcaption>实机画面 · 00:38 · 获取同事能力</figcaption></figure></div>
-<details><summary>开发协作与验证方式</summary><p>我用 Codex 和 grill me 拆解需求、讨论实现和排错，自己决定技术取舍并在 Unity 中联调。水下效果以“移动正交相机时，光斑是否留在原处”来检查；角色部分则在真实工位、墙角和同事之间反复试玩。</p></details></div></section>
-</main><footer class="mast"><div class="inner mast-in"><span>谭诚 · 游戏客户端开发</span><nav><a class="back" href="index.html?project=coworkers">返回放映室</a><a href="mailto:tancheng2021@163.com">联系谭诚</a></nav></div></footer>
+<details><summary>开发协作与验证方式</summary><p>我用 Codex 和 grill me 拆解需求、讨论实现和排错，自己决定技术取舍并在 Unity 中联调。水下效果以“移动正交相机时，光斑是否留在原处”来检查；角色部分则在真实工位、墙角和同事之间反复试玩。</p></details><nav class="case-exit" aria-label="阅读下一步">
+<a href="index.html?project=coworkers#desk">返回放映室</a>
+<a href="studies.html#fps">相关作品 · 个人 FPS 原型 <span aria-hidden="true">→</span></a>
+</nav></div></section>
+</main><footer class="mast"><div class="inner mast-in"><span>谭诚 · 游戏客户端开发</span><nav><a href="mailto:tancheng2021@163.com">联系谭诚</a></nav></div></footer>
 </body></html>

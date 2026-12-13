@@ -81,6 +81,31 @@ try {
   await page.locator('#cutCues .cue').last().click();
   assert.match(await page.locator('#cutStill').getAttribute('src'), /board-06/);
 
+  // Project selection survives a reload, a case study and a return to the screening room.
+  await page.getByRole('button', {name:'放映个人 FPS 原型'}).click();
+  assert.equal(new URL(page.url()).searchParams.get('project'), 'fps');
+  await page.reload();
+  await page.locator('#inspect').click();
+  assert.equal(await page.locator('#note-title').innerText(), '个人 FPS 原型');
+  assert.equal(await page.locator('#note-detail').evaluate(a => a.href), await page.locator('#dive').evaluate(a => a.href));
+  await page.locator('#note-detail').click();
+  await page.waitForURL('**/studies.html#fps');
+  assert.ok(await page.locator('#fps h1').isVisible());
+  assert.ok(await page.locator('#research').isHidden());
+  await page.locator('.rail a[href="#research"]').click();
+  await page.locator('#research h1').waitFor({state:'visible'});
+  assert.equal(await page.locator('.rail a[aria-current="page"]').getAttribute('href'), '#research');
+  await page.goBack();
+  await page.locator('#fps h1').waitFor({state:'visible'});
+  await page.locator('#back').click();
+  await page.waitForURL('**/index.html?project=fps#desk');
+  assert.match(await page.locator('#hero-img').getAttribute('src'), /fps/);
+  await page.locator('.toplinks a[href="#about"]').click();
+  assert.ok(await page.getByRole('heading', {name:'教育背景'}).isVisible());
+  await page.locator('#about a[href="mechanisms.html#architecture"]').click();
+  await page.waitForURL('**/mechanisms.html#architecture');
+  assert.ok(await page.locator('#architecture').isVisible());
+
   await visit('mechanisms.html');
   await page.locator('[data-actor="npc"]').click();
   await page.locator('#advance').click();
