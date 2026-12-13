@@ -29,7 +29,7 @@ def public_files():
     evidence.update(f"board-{i:02d}" for i in range(1, 7))
     files = PAGES | CODE | {
         "media/evidence/fps-play.mp4", "media/evidence/board-play.mp4",
-        "cheng-tan-portfolio.pdf", "media/showreel.mp4", "media/evidence/portal.mp4", "media/evidence/takeover.mp4",
+        "cheng-tan-portfolio.pdf", "cheng-tan-resume.pdf", "media/showreel.mp4", "media/evidence/portal.mp4", "media/evidence/takeover.mp4",
     }
     files.update(f"media/{name}.jpg" for name in images)
     files.update(f"media/filmstrip/{name}.jpg" for name in ("office", "fps", "bronze", "ray", "research"))

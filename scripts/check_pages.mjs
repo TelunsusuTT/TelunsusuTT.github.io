@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright-core');
 const base = new URL(process.argv[2]);
 if (!base.pathname.endsWith('/')) throw new Error('Expected a directory URL ending in /.');
+const resumeFile = 'cheng-tan-resume.pdf';
+const resume = await readFile(new URL('../dist/' + resumeFile, import.meta.url));
+assert.equal(resume.toString('ascii', 0, 5), '%PDF-', 'The published résumé must be a PDF.');
 
 const browser = await chromium.launch({channel: 'chrome', headless: true});
 try {
@@ -47,7 +51,8 @@ try {
   assert.equal(briefResponse.status(), 200);
   assert.equal(await brief.locator('h1').innerText(), '谭诚');
   assert.ok(await brief.getByRole('heading', {name: '美味的同事'}).isVisible());
-  assert.equal(await brief.locator('a[download]').getAttribute('href'), 'cheng-tan-portfolio.pdf');
+  assert.ok(await brief.locator('a[download][href="cheng-tan-portfolio.pdf"]').isVisible());
+  assert.ok(await brief.locator('a[download][href="cheng-tan-resume.pdf"]').isVisible());
   assert.deepEqual(extraRequests, [], 'The brief should display with a single request.');
   const staticHome = await reader.newPage();
   await staticHome.goto(new URL('index.html', base).href);
@@ -59,6 +64,16 @@ try {
   await staticHome.locator('#about').click();
   assert.ok(await staticHome.getByRole('heading', {name:'教育背景'}).isVisible());
   await reader.close();
+
+  for (const entry of ['index.html', 'brief.html', 'english.html']) {
+    await page.goto(new URL(entry, base).href);
+    const link = page.locator('a[download][href="' + resumeFile + '"]');
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    assert.match(download.suggestedFilename(), /\.pdf$/i);
+    assert.equal(await download.failure(), null);
+    const downloaded = await readFile(await download.path());
+    assert.ok(downloaded.equals(resume), entry + ' should download the complete résumé.');
+  }
 
   await page.emulateMedia({reducedMotion:'no-preference'});
   const mediaRequests = [];
