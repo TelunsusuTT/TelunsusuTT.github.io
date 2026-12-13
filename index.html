@@ -115,6 +115,14 @@ html:has(dialog[open]){overflow:hidden}
   .cut-controls{gap:4px 8px;padding:6px 8px}
 }
 
+/* Keep every project directly tappable without scrolling a second surface. */
+@media (max-width:680px) {
+  .filmstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;padding:3px 0 10px}
+  .film{min-width:0}
+}
+@media (max-width:480px) {
+  .filmstrip{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 noscript a{color:var(--flame)}
 </style>
 <noscript><style>.take-buttons,.cut-console,.transport,.filmstrip,.filmlabel,#inspect,#editJump{display:none}</style></noscript>

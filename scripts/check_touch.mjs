@@ -67,9 +67,18 @@ async function swipeToSecondProject(page) {
       });
     }
     await session.send('Input.dispatchTouchEvent', {type:'touchEnd', touchPoints:[]});
-    await page.waitForFunction(() => document.querySelector('#hero-img').src.endsWith('/fps.jpg'));
+    await waitForProject(page, 'fps');
   } finally {
     await session.detach();
+  }
+}
+
+async function waitForProject(page, image) {
+  try {
+    await page.waitForFunction(name => document.querySelector('#hero-img').src.endsWith('/' + name + '.jpg'), image);
+  } catch (error) {
+    throw new Error('Expected ' + image + ' after touch input, showing ' +
+      await page.locator('#hero-img').getAttribute('src'), {cause:error});
   }
 }
 
@@ -77,12 +86,11 @@ async function selectResearch(page) {
   const project = page.locator('#strip button').last();
   await project.scrollIntoViewIfNeeded();
   await project.tap();
-  await page.waitForFunction(() => document.querySelector('#hero-img').src.endsWith('/research.jpg'));
+  await waitForProject(page, 'research');
 }
 
 async function checkRoom(page, width) {
   await checkLayout(page, width);
-  if (engine === 'chromium') await swipeToSecondProject(page);
   await selectResearch(page);
   await page.locator('#inspect').tap();
   await page.locator('#note[open]').waitFor();
@@ -143,12 +151,13 @@ try {
         // Rotate the same open page so layout and selected project have to survive resizing.
         await page.setViewportSize({width, height});
         if (width === short) await visit(page, 'index.html', width);
-        else assert.match(await page.locator('#hero-img').getAttribute('src'), /research/);
+        else await waitForProject(page, engine === 'chromium' ? 'fps' : 'research');
         await checkRoom(page, width);
         await checkDetails(page, width);
-        if (width === short) {
+        if (engine === 'chromium' || width === short) {
           await visit(page, 'index.html', width);
-          await selectResearch(page);
+          if (engine === 'chromium') await swipeToSecondProject(page);
+          else await selectResearch(page);
         }
         assert.deepEqual(errors, []);
       } catch (error) {
