@@ -2,27 +2,31 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f6f5f0%22%20stroke%3D%22%2324533e%22%20stroke-width%3D%222%22%20d%3D%22M3%209h20v20H3z%22%2F%3E%3Cpath%20fill%3D%22%2324533e%22%20d%3D%22M9%203h20v20H9z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22%23171715%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23ff8c63%22%20stroke-width%3D%225%22%20stroke-dasharray%3D%228%202%22%20d%3D%22M28%2016a12%2012%200%201%201-24%200%2012%2012%200%201%201%2024%200%22%2F%3E%3C%2Fsvg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf9f5">
+<meta name="theme-color" content="#171715">
 <title>谭诚 Cheng Tan · 作品速览</title>
 <style>
-:root{color-scheme:light;--ink:#25312b;--green:#254e40;--muted:#4d6056;--line:#bac7ba;--paper:#faf9f5;font:16px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--paper)}
-*{box-sizing:border-box}body{max-width:58rem;margin:auto;padding:1.3rem clamp(1.1rem,5vw,4rem) 2rem}a{color:var(--green);text-underline-offset:.2em}a:focus-visible{outline:3px solid #497d65;outline-offset:3px}
+
+:root{color-scheme:dark;--bg:#171715;--ground:#10100f;--plate:#22221f;--ink:#f5f1e6;--soft:#c5c1b5;--line:#494943;--flame:#ff8c63;--mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;--sans:"Inter",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--serif:"Baskerville","Iowan Old Style","Songti SC",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans)}a{color:var(--flame);text-underline-offset:.23em}a:focus-visible,summary:focus-visible{outline:3px solid var(--flame);outline-offset:4px}::selection{background:var(--flame);color:#181411}
+.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 0;font-size:.9rem}.brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);font-weight:670;text-decoration:none}.iris{width:28px;height:28px;background:repeating-conic-gradient(from -10deg,var(--flame) 0 41deg,transparent 42deg 59deg);border:1px solid var(--flame);border-radius:50%;position:relative;box-shadow:inset 0 0 0 2px var(--bg);flex:none}.iris:after{content:"";position:absolute;inset:7px;background:var(--bg);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+
+*{box-sizing:border-box}body{max-width:58rem;margin:auto;padding:1.3rem clamp(1.1rem,5vw,4rem) 2rem}a{color:var(--flame);text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
 nav,.identity,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}nav{padding-bottom:1.1rem;font-size:.91rem;border-bottom:1px solid var(--line)}nav a:last-child{font-weight:650}
-header{padding:1.8rem 0 1.4rem}.identity{justify-content:flex-start;align-items:baseline;gap:.65rem}h1,h2,h3,p{margin:0}h1{font:700 clamp(2.6rem,7vw,4rem)/1.15 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.04em}.latin{font:italic 1.55rem/1.1 Georgia,serif;color:var(--green)}
-.role{font-size:1.23rem;color:var(--green);font-weight:650;margin:.55rem 0 .3rem}.intro,.context{color:var(--muted)}.education{margin:.2rem 0 0}
-h2{font-size:1.12rem;color:var(--green);border-top:2px solid var(--green);padding:.55rem 0 .4rem}article{padding:.7rem 0 1rem}article+article{border-top:1px solid var(--line)}h3{font-size:1.27rem;line-height:1.4}.context{font-size:.88rem;margin:.13rem 0 .3rem}.more{font-size:.88rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.grid article+article{border:0}
+header{padding:1.8rem 0 1.4rem}.identity{justify-content:flex-start;align-items:baseline;gap:.65rem}h1,h2,h3,p{margin:0}h1{font:700 clamp(2.6rem,7vw,4rem)/1.15 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.04em}.latin{font:italic 1.55rem/1.1 Georgia,serif;color:var(--flame)}
+.role{font-size:1.23rem;color:var(--flame);font-weight:650;margin:.55rem 0 .3rem}.intro,.context{color:var(--soft)}.education{margin:.2rem 0 0}
+h2{font-size:1.12rem;color:var(--flame);border-top:2px solid var(--flame);padding:.55rem 0 .4rem}article{padding:.7rem 0 1rem}article+article{border-top:1px solid var(--line)}h3{font-size:1.27rem;line-height:1.4}.context{font:.81rem/1.65 var(--mono);margin:.25rem 0 .45rem}.more{font-size:.88rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.grid article+article{border:0}
 footer{border-top:1px solid var(--line);padding-top:.7rem;font-size:.88rem}footer a{overflow-wrap:anywhere}.printimage,.print-address{display:none}
 @media(max-width:590px){.grid{grid-template-columns:1fr;gap:0}.grid article+article{border-top:1px solid var(--line)}}
 @page{size:A4;margin:15mm 17mm 13mm}
 @media print{
-:root{background:#fff;font-size:10pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0;max-width:none}nav,.screen{display:none}header{padding:0 0 4mm}.identity{gap:3mm}h1{font-size:31pt}.latin{font-size:17pt}.role{font-size:13pt;margin:2mm 0 1mm}.education{margin:0}h2{font-size:12pt;padding:2mm 0 1mm}h3{font-size:13pt}.context,.more,footer{font-size:9pt}.feature{display:grid;grid-template-columns:1fr 48mm;gap:5mm;align-items:center;min-height:36mm}.feature>div{min-width:0}.printimage{display:block;margin:0;text-align:center}.printimage::before{content:"";display:block;height:28mm;background-position:center;background-repeat:no-repeat;background-size:contain}.office::before{background-image:url("media/office.jpg")}.mesh::before{background-image:url("media/research.jpg")}.printimage figcaption{font-size:8pt;color:var(--muted);margin-top:.8mm}.grid{grid-template-columns:1fr 1fr;gap:6mm}.grid article+article{border:0}article{padding:2.6mm 0 3.3mm;break-inside:avoid}.print-address{display:inline}footer{padding-top:2.5mm;gap:3mm}
+:root{color-scheme:light;--ink:#24221f;--soft:#504b44;--flame:#92401f;--line:#c6bcb1;--bg:#fff;background:#fff;font-size:10pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0;max-width:none;font-size:10pt;background:#fff}.bar,.screen{display:none}header{padding:0 0 4mm}.identity{gap:3mm}h1{font-size:31pt}.latin{font-size:17pt}.role{font-size:13pt;margin:2mm 0 1mm}.education{margin:0}h2{font-size:12pt;padding:2mm 0 1mm}h3{font-size:13pt}.context,.more,footer{font-size:9pt}.feature{display:grid;grid-template-columns:1fr 48mm;gap:5mm;align-items:center;min-height:36mm}.feature>div{min-width:0}.printimage{display:block;margin:0;text-align:center}.printimage::before{content:"";display:block;height:28mm;background-position:center;background-repeat:no-repeat;background-size:contain}.office::before{background-image:url("media/office.jpg")}.mesh::before{background-image:url("media/research.jpg")}.printimage figcaption{font-size:8pt;color:var(--soft);margin-top:.8mm}.grid{grid-template-columns:1fr 1fr;gap:6mm}.grid article+article{border:0}article{padding:2.6mm 0 3.3mm;break-inside:avoid}.print-address{display:inline}footer{padding-top:2.5mm;gap:3mm}
 }
 </style>
 </head>
 <body>
-<nav aria-label="作品导航"><a href="index.html">返回五个互动版本</a><a href="cheng-tan-portfolio.pdf" download="谭诚-作品速览.pdf">下载单页 PDF</a></nav>
+<nav class="bar" aria-label="作品导航"><a class="brand" href="index.html"><span class="iris" aria-hidden="true"></span>返回放映室</a><a href="cheng-tan-portfolio.pdf" download="谭诚-作品速览.pdf">下载单页 PDF</a></nav>
 <header>
 <div class="identity"><h1>谭诚</h1><span class="latin" lang="en">Cheng Tan</span></div>
 <p class="role">游戏客户端开发与计算机图形学</p>
@@ -41,7 +45,7 @@ footer{border-top:1px solid var(--line);padding-top:.7rem;font-size:.88rem}foote
 <h3>单图三维重建</h3><p class="context">帝国理工学院 · 个人计算机硕士项目 · 2026</p>
 <p>我用显式网格和同一组相机连接 TRELLIS.2 与 MV-Adapter，将六个生成视角融合为 UV 纹理，再从固定角度比较两种网格。</p>
 <p>体素重网格让人鱼背面的部分发束更连贯，却也让一些相邻花瓣变厚、粘连。这组对照让我按资产选择网格。</p>
-<a class="more" href="https://telunsusutt.github.io/cabinet.html">旋转模型，比较两种网格</a></div>
+<a class="more" href="https://telunsusutt.github.io/studies.html#research">查看重建管线与网格对照</a></div>
 <figure class="printimage mesh"><figcaption>人鱼样本 · 题材来自 TRELLIS.2 图库</figcaption></figure></article>
 </section>
 <section aria-labelledby="other"><h2 id="other">其他项目与经历</h2><div class="grid">

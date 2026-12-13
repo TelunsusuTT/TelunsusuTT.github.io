@@ -51,40 +51,35 @@ try {
   assert.deepEqual(extraRequests, [], 'The brief should display with a single request.');
   await reader.close();
 
-  await visit('index.html');
-  assert.ok(await page.locator('nav a[href="brief.html"]').isVisible());
-  const editions = ['workshop', 'cabinet', 'arcade', 'lighttable', 'press'];
-  for (const edition of editions) {
-    const link = page.locator('a[href="' + edition + '.html"]').first();
-    assert.equal(await link.getAttribute('href'), edition + '.html');
+  await visit('index.html?project=research');
+  assert.ok(await page.locator('a[href="brief.html"]').first().isVisible());
+  assert.equal(await page.locator('#hero-img').evaluate(image => getComputedStyle(image).objectFit), 'contain');
+  for (const oldPage of ['arcade', 'workshop', 'cabinet', 'press', 'lighttable']) {
+    await page.goto(new URL(oldPage + '.html?project=research', base).href);
+    await page.waitForURL('**/index.html?project=research');
+    assert.match(await page.locator('#hero-img').getAttribute('src'), /research/);
   }
 
-  await visit('workshop.html');
-  await page.locator('#obstruct').click();
-  await page.locator('#portal').click();
-  assert.match(await page.locator('#state').innerText(), /阻止/);
-
-  await visit('cabinet.html');
-  await page.locator('[data-model="original"]').click();
-  await page.locator('#print').click();
-  assert.equal(await page.locator('#prints figure').count(), 1);
-
-  await visit('arcade.html?project=research');
-  await page.locator('[data-target-card]').first().click();
-  assert.ok(await page.locator('#targetCard').isVisible());
-  await page.locator('#samplePos').click();
-  await page.locator('#sampleEat').click();
-  assert.match(await page.locator('#targetResult').innerText(), /选中/);
-
-  await visit('lighttable.html?project=research');
-  assert.equal(await page.locator('#hero-img').evaluate(image => getComputedStyle(image).objectFit), 'contain');
-  await page.locator('[data-take="1"]').click();
-  await page.waitForFunction(() => document.querySelector('#cutVideo').readyState >= 2);
-
-  await visit('press.html');
-  await page.locator('[data-ed="1"]').click();
-  await page.locator('#issue').click();
-  assert.match(await page.locator('#status').innerText(), /已出刊/);
+  const video = page.locator('#cutVideo');
+  assert.equal(await video.getAttribute('src'), null, 'Reduced motion keeps the film unloaded.');
+  for (const [i, file] of ['takeover', 'portal', 'fps-play', 'board-play'].entries()) {
+    await page.locator('[data-take="' + i + '"]').click();
+    await page.locator('#cutPlay').click();
+    await page.waitForFunction(() => !document.querySelector('#cutVideo').paused && document.querySelector('#cutVideo').currentTime > 0);
+    assert.ok(await video.evaluate(el => el.loop && el.muted));
+    assert.match(await video.getAttribute('src'), new RegExp(file + '\\.mp4$'));
+    await page.locator('#cutCues .cue').nth(1).click();
+    await page.waitForFunction(() => document.querySelector('#cutVideo').paused);
+    const detail = await page.locator('#cutCase').getAttribute('href');
+    const target = new URL(detail, base);
+    const inspector = await browser.newPage();
+    await inspector.goto(target.href);
+    assert.ok(await inspector.locator(target.hash).count(), 'Missing film detail: ' + detail);
+    await inspector.close();
+  }
+  await page.locator('#cutStills').click();
+  await page.locator('#cutCues .cue').last().click();
+  assert.match(await page.locator('#cutStill').getAttribute('src'), /board-06/);
 
   await visit('mechanisms.html');
   await page.locator('[data-actor="npc"]').click();
@@ -95,9 +90,13 @@ try {
   await page.locator('#stages button').last().click();
   assert.match(await page.locator('#pipelineImage').getAttribute('src'), /pipeline-output/);
 
+  await page.locator('#model-view summary').click();
+  await page.locator('#rear').click();
+  await page.locator('[data-model="original"]').click();
+  assert.match(await page.locator('#angle').innerText(), /180/);
   await visit('english.html');
   assert.deepEqual(failures, [], 'Browser exceptions or missing assets');
-  console.log('All five editions, technical studies, research media and the English profile passed.');
+  console.log('Screening room, project studies, profiles and legacy links passed.');
 } finally {
   await browser.close();
 }

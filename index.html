@@ -1,19 +1,205 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f6f5f0%22%20stroke%3D%22%2324533e%22%20stroke-width%3D%222%22%20d%3D%22M3%209h20v20H3z%22%2F%3E%3Cpath%20fill%3D%22%2324533e%22%20d%3D%22M9%203h20v20H9z%22%2F%3E%3C%2Fsvg%3E">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f5f0">
-<title>谭诚 Cheng Tan · 个人主页五版选集</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161614"><title>谭诚 · 项目放映室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171715'/%3E%3Ccircle cx='16' cy='16' r='10' stroke='%23ff8c63' stroke-width='4' fill='none'/%3E%3C/svg%3E">
 <style>
-:root{--paper:#f6f5f0;--ink:#252a26;--muted:#596259;--line:#c9ccc3;--green:#24533e;--sans:"DM Sans","Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Instrument Serif","Baskerville","Songti SC","STSong",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--green);outline-offset:6px}.wrap{width:min(1360px,100%);padding-inline:clamp(18px,5vw,76px);margin-inline:auto}.top{display:flex;align-items:center;justify-content:space-between;min-height:74px;border-bottom:1px solid var(--line);gap:14px}.signature{display:inline-flex;align-items:center;gap:12px;font-size:1.02rem;font-weight:750;letter-spacing:.02em}.signature .latin{font:italic 1.03rem/1 var(--serif);color:#51594d}.mark{width:34px;height:30px;position:relative;display:block;transform:skew(-10deg)}.mark i{position:absolute;top:4px;left:5px;width:22px;height:22px;border:1.5px solid var(--green);background:var(--paper)}.mark i:first-child{transform:translate(-4px,4px)}.mark i:last-child{transform:translate(4px,-4px);background:var(--green)}
-.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding:clamp(32px,4.1vw,62px) 0 clamp(24px,3.2vw,45px)}.intro h1{margin:10px 0 0;font:650 clamp(2.5rem,5.1vw,5.1rem)/1.16 var(--serif);letter-spacing:-.065em}.intro-label{display:flex;align-items:center;gap:11px;color:var(--green);font:650 .79rem/1.3 var(--mono);letter-spacing:.11em}.intro-label::before{content:"";width:28px;height:2px;background:var(--green)}.intro p{color:var(--muted);margin:0 0 .22em;max-width:31em;line-height:1.8}.catalog{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(26px,3vw,48px) clamp(18px,2.2vw,35px);padding-bottom:clamp(32px,5vw,78px)}.card{display:block;grid-column:span 2;min-width:0;scroll-margin-top:16px}.card:nth-child(-n+2){grid-column:span 3}.cover{aspect-ratio:1.65;position:relative;padding:clamp(10px,1.25vw,18px);overflow:hidden;background:var(--mat);border:1px solid #242a2318;display:grid;place-items:center}.card:nth-child(-n+2) .cover{aspect-ratio:1.90}.cover img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;object-position:top center;display:block;border:1px solid #171c2033;box-shadow:0 4px 11px #18211d1c;transition:transform .24s,box-shadow .24s}.card:hover img,.card:focus-visible img{transform:translateY(-2px);box-shadow:0 8px 15px #18211d30}.cardbody{padding-top:13px}.cardhead{display:flex;align-items:center;gap:9px}.edition{flex-shrink:0;font:600 .8rem/1.2 var(--mono);color:var(--green);border:1px solid #b3bdaf;border-radius:3px;padding:3px 5px}.card h2{margin:0;font-size:clamp(1.25rem,1.65vw,1.62rem);font-weight:700;letter-spacing:-.045em;line-height:1.4}.enter{margin-left:auto;white-space:nowrap;color:var(--green);border-bottom:1px solid #8b9f8b;font-size:.88rem;line-height:1.4;padding-bottom:2px}.card:hover .enter,.card:focus-visible .enter{color:#152b1c;border-bottom:2px solid #345737}.card p{margin:.48em 0 0;line-height:1.68;color:var(--muted)}.footer{border-top:1px solid var(--line);padding-block:17px 22px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.87rem}.footer a{text-decoration:underline;text-underline-offset:3px}.skip{position:absolute;top:-60px;background:var(--green);color:white;padding:8px;z-index:2}.skip:focus{top:8px}
-@media(max-width:990px){.intro{align-items:flex-start;flex-direction:column;gap:12px}.intro p{max-width:100%}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card:nth-child(-n+2){grid-column:span 1}.cover,.card:nth-child(-n+2) .cover{aspect-ratio:1.68}}@media(max-width:640px){.catalog{grid-template-columns:1fr;gap:28px}.top{min-height:60px}.intro{padding-block:29px 24px}.intro h1{font-size:clamp(2.3rem,10.5vw,3rem)}.intro p{font-size:1rem}.signature{gap:10px}.signature .latin{font-size:.97rem}.cardbody{padding-top:10px}.cover,.card:nth-child(-n+2) .cover{aspect-ratio:1.69}.footer{font-size:.81rem}.card h2{font-size:1.34rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-.shelf{margin:0 0 12px;border-top:1px solid #889487;padding-top:10px;font:650 19px var(--sans)}.shelf i{font:italic 18px var(--serif);color:#556454;margin-left:5px}.catalog{padding-bottom:32px}.revised .card,.revised .card:nth-child(-n+2){grid-column:span 2}.revised .cover,.revised .card:nth-child(-n+2) .cover{aspect-ratio:1.65}.direct{border-top:1px solid var(--line);padding-block:18px}.direct h2{font-size:20px;margin:0 0 8px}.direct div{display:flex;flex-wrap:wrap;gap:10px 22px}.direct a{text-decoration:underline;text-underline-offset:4px}@media(max-width:990px){.revised .card,.revised .card:nth-child(-n+2){grid-column:span 1}}
-.toplinks{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.2rem 1rem}.toplinks a:first-child{color:var(--green);font-weight:700}.language{text-decoration:underline;text-underline-offset:3px;font-size:.9rem}</style>
-</head><body><div class="wrap"><a class="skip" href="#editions">跳至五个版本</a>
-<header class="top"><div class="signature"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>谭诚</span><span class="latin" lang="en">Cheng Tan</span></div><nav class="toplinks" aria-label="个人简介"><a class="language" href="brief.html">作品速览</a><a class="language" href="english.html" lang="en">English profile</a></nav></header>
-<main><section class="intro"><div><div class="intro-label" lang="en">PORTFOLIO EDITIONS</div><h1>个人主页 · 第二辑</h1></div><p>我是谭诚，做游戏客户端开发与计算机图形学。<br>选一种方式，体验我在项目中做过的技术取舍。</p></section>
-<div id="editions"><h2 class="shelf">新作 <i>New editions</i></h2><div class="catalog new"><a class="card" style="--mat:#c7dcd2" href="workshop.html"><div class="cover"><img src="media/preview-workshop.jpg" width="960" height="618" fetchpriority="high" decoding="async" alt="驾驶蝠鲼的运动工坊交互试验台"></div><div class="cardbody"><div class="cardhead"><h2>运动工坊</h2><span class="enter">体验此版</span></div><p>移动蝠鲼，在同一张平面图上比较贴墙滑动与传送落点检查。</p></div></a><a class="card" style="--mat:#d6cedd" href="cabinet.html"><div class="cover"><img src="media/preview-cabinet.jpg" width="960" height="618" loading="lazy" decoding="async" alt="展示完整人鱼角色的三维标本柜"></div><div class="cardbody"><div class="cardhead"><h2>翻面标本柜</h2><span class="enter">体验此版</span></div><p>转动真正的三维模型，停在同一视角切换基础网格与重网格。</p></div></a></div><h2 class="shelf">再版 <i>Revised editions</i></h2><div class="catalog revised"><a class="card" style="--mat:#d9ccd5" href="arcade.html"><div class="cover"><img src="media/preview-arcade.jpg" width="816" height="525" loading="lazy" decoding="async" alt="掌机与可操作的吞食目标调试卡"></div><div class="cardbody"><div class="cardhead"><h2>卡带主机</h2><span class="enter">体验此版</span></div><p>插入调试卡，把蝠鲼移到隔断两侧，试试谁能成为吞食目标。</p></div></a><a class="card" style="--mat:#d1ccc7" href="lighttable.html"><div class="cover"><img src="media/preview-lighttable.jpg" width="816" height="525" loading="lazy" decoding="async" alt="放映室里完整呈现的三维角色"></div><div class="cardbody"><div class="cardhead"><h2>放映室</h2><span class="enter">体验此版</span></div><p>回看完整角色，或转动剪接飞梭，逐帧读出一次吞食与传送。</p></div></a><a class="card" style="--mat:#e1d7c8" href="press.html"><div class="cover"><img src="media/preview-press.jpg" width="816" height="525" loading="lazy" decoding="async" alt="个性化排印的报纸头版"></div><div class="cardbody"><div class="cardhead"><h2>个人号外</h2><span class="enter">体验此版</span></div><p>自己选头条、排两栏技术剪报，压印成一份可以带走的特刊。</p></div></a></div></div><section class="direct"><h2>从作品进入</h2><div><a href="mechanisms.html">美味的同事 · 可操作的技术骨架</a><a href="studies.html#research">单图三维重建 · 完整角色与管线</a><a href="studies.html#bronze">青铜推演 · 棋盘回放</a></div></section></main><footer class="footer"><span>谭诚 · 个人主页五版选集</span><a href="#editions">返回选集</a></footer></div></body></html>
+:root{--bg:#171715;--ground:#10100f;--plate:#22221f;--ink:#f5f1e6;--soft:#c5c1b5;--line:#494943;--flame:#ff8c63;--mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;--sans:"Inter",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--serif:"Baskerville","Iowan Old Style","Times New Roman",serif;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--flame);outline-offset:4px}button:disabled{cursor:auto}h1,h2,h3,p,figure{margin:0}button{border-radius:0}::selection{background:var(--flame);color:#181411}
+.wrap{width:min(1460px,100%);margin:auto;padding-inline:clamp(16px,4.5vw,76px)}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:76px;border-bottom:1px solid var(--line)}.owner,.toplinks,.studio,.aboutlink,.infoButton{display:inline-flex;align-items:center}.owner{gap:12px;font-size:16px;letter-spacing:.02em;font-weight:690}.owner strong{font-weight:670}.owner span:last-child{color:var(--soft);font-weight:450}.iris{width:31px;height:31px;background:repeating-conic-gradient(from -10deg,var(--flame) 0 41deg,transparent 42deg 59deg);border:1px solid var(--flame);border-radius:50%;position:relative;box-shadow:inset 0 0 0 2px var(--bg);flex-shrink:0}.iris:after{content:"";position:absolute;inset:8px;background:var(--bg);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}.toplinks{gap:clamp(14px,2.1vw,36px);font-size:14px}.toplinks a:hover,.textlink:hover{color:var(--flame)}.overview{border:1px solid #77756e;padding:7px 13px;display:inline-flex;align-items:center;gap:8px}.gridmark{width:13px;height:13px;display:inline-block;background:conic-gradient(from 90deg at 5px 5px,transparent 90deg,currentColor 0 180deg,transparent 0) 0 0/7px 7px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,29%);gap:4%;align-items:end;padding:clamp(34px,4.2vw,70px) 0 clamp(22px,2.4vw,40px)}.unit{font:500 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:var(--flame)}.unit:before{content:"";display:inline-block;width:19px;height:2px;vertical-align:middle;margin-right:8px;background:currentColor}.heroTitle{margin-top:8px;font:400 clamp(66px,7.8vw,122px)/.94 var(--serif);letter-spacing:-.068em;white-space:nowrap}.heroTitle i{font-weight:400;color:var(--flame)}.intro-text{padding-bottom:2px}.intro-text h2{font-size:clamp(20px,2vw,32px);letter-spacing:.04em;font-weight:620;margin-bottom:6px}.intro-text p{font-size:16px;line-height:1.65;color:var(--soft);max-width:33em}
+.deck{border:1px solid var(--line);background:var(--ground)}.deckbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font:13px var(--mono);letter-spacing:.05em;color:var(--soft)}.deckbar span:first-child{display:inline-flex;align-items:center;gap:8px}.frameicon{width:17px;height:12px;border:1.5px solid currentColor;position:relative}.frameicon:after{content:"";position:absolute;inset:2px;border:1px solid currentColor}.readout{color:var(--flame);font-variant-numeric:tabular-nums}.projection{display:grid;grid-template-columns:minmax(0,2.54fr) minmax(245px,1fr)}.frame{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(335px,30.5vw,490px);background:#080a0a}.frame img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.frame:after{content:"";pointer-events:none;position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,#0007 0,transparent 20%,transparent 51%,#050707eb 100%)}.frame.change img{animation:splice .35s ease-out}@keyframes splice{0%{opacity:.26;transform:translateY(3px)}100%{opacity:1;transform:translateY(0)}}.frametop{position:absolute;top:17px;left:20px;right:20px;z-index:2;display:flex;align-items:center;justify-content:space-between}.frametop span:first-child{padding:4px 8px;background:#111c;color:white;font:12px/1.2 var(--mono);letter-spacing:.09em}.cross{width:13px;height:13px;background:linear-gradient(white,white) center/1px 100% no-repeat,linear-gradient(white,white) center/100% 1px no-repeat}.frametext{position:absolute;bottom:clamp(18px,2.1vw,34px);left:clamp(18px,2.4vw,40px);right:16px;z-index:2}.frametext small{color:#fff4df;display:block;font:500 13px/1.3 var(--mono);letter-spacing:.13em;text-shadow:0 1px 5px #000}.frametext h2{font-family:var(--serif),"Songti SC","STSong",serif;font-weight:500;font-size:clamp(30px,3.35vw,58px);line-height:1.3;letter-spacing:.035em;color:#fff9ee;margin-top:5px;text-shadow:0 2px 18px #0008}
+.notes{background:var(--plate);border-left:1px solid var(--line);padding:clamp(20px,2.1vw,36px);display:flex;flex-direction:column;align-items:start}.notehead{display:flex;align-items:center;gap:9px;color:var(--flame);font:13px/1.3 var(--mono);letter-spacing:.075em}.notehead:before{content:"";width:13px;height:9px;display:inline-block;background:repeating-linear-gradient(to bottom,currentColor 0 1px,transparent 1px 4px)}.role{margin-top:clamp(18px,2vw,33px);font-size:14px;color:var(--soft)}.notes h3{font-size:clamp(23px,2.3vw,35px);line-height:1.32;margin:7px 0 13px;letter-spacing:-.025em;font-weight:600}.notes .synopsis{font-size:16px;color:#dfdcd2;line-height:1.72;flex:1}.infoButton{padding:8px 12px;min-height:40px;gap:9px;margin-top:16px;border:1px solid #76746b;background:transparent;font-size:14px}.infoButton:hover{background:#33332e}.plus{font:21px/1 var(--mono);color:var(--flame)}
+.transport{padding:13px 16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:20px}.play{background:var(--flame);color:#191612;padding:8px 13px;border:0;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:650;flex:none}.play:hover{background:#ffa27e}.triangle{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor;display:inline-block}.paused{width:9px;height:10px;border-inline:3px solid currentColor}.ruler{position:relative;display:grid;align-items:center;flex:1;min-width:70px;height:37px;padding-top:8px}.ruler:before{content:"";height:5px;position:absolute;inset:1px 5px auto;background:repeating-linear-gradient(90deg,#77776d 0 1px,transparent 1px 2.5%)}.ruler input{width:100%;margin:0;-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:ew-resize}.ruler input::-webkit-slider-runnable-track{height:2px;background:#78766e}.ruler input::-moz-range-track{height:2px;background:#78766e}.ruler input::-webkit-slider-thumb{appearance:none;width:13px;height:20px;margin-top:-9px;background:var(--flame);clip-path:polygon(0 0,100% 0,100% 28%,60% 48%,60% 100%,40% 100%,40% 48%,0 28%)}.ruler input::-moz-range-thumb{border:0;border-radius:0;width:6px;height:20px;background:var(--flame)}.chapter-count{font:13px var(--mono);white-space:nowrap;color:var(--soft)}.clip{font-size:14px;background:transparent;border:1px solid var(--line);padding:8px 11px;min-height:39px;display:flex;align-items:center;gap:8px}.clip:hover{border-color:var(--flame);color:var(--flame)}.filmicon{width:15px;height:13px;display:inline-block;border:1px solid currentColor;border-inline:3px dotted currentColor}
+.filmlabel{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:25px 0 12px}.filmlabel h2{font-size:19px;font-weight:590}.filmlabel span{font:13px var(--mono);color:var(--soft)}.filmstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.film{position:relative;appearance:none;display:block;text-align:left;background:none;border:1px solid var(--line);padding:0 0 12px;min-width:0;transition:border-color .15s}.film:hover,.film[aria-pressed=true]{border-color:var(--flame)}.film:before,.film:after{display:block;content:"";height:6px;margin:5px 6px;background:repeating-linear-gradient(90deg,#6c6b60 0 6px,transparent 6px 17px)}.film:after{position:absolute;left:0;bottom:0;right:0}.film[aria-pressed=true]:before,.film[aria-pressed=true]:after{background:repeating-linear-gradient(90deg,var(--flame) 0 6px,transparent 6px 17px)}.film img{width:100%;display:block;aspect-ratio:2.65;object-fit:cover;opacity:.7}.film[aria-pressed=true] img,.film:hover img{opacity:1}.film b{display:block;font-size:15px;font-weight:500;white-space:normal;overflow-wrap:anywhere;padding:7px 8px 5px}.film[aria-pressed=true] b{color:var(--flame)}
+.bio{display:grid;grid-template-columns:.95fr 1.25fr;gap:clamp(32px,7vw,115px);padding:76px 0 58px}.bio h2,.contact h2{font:400 clamp(40px,4.6vw,76px)/1.04 var(--serif);letter-spacing:-.045em;margin:8px 0 20px}.bio p,.credits p{font-size:16px;line-height:1.85;color:var(--soft)}.credits{border-top:1px solid var(--line)}.creditrow{display:grid;grid-template-columns:100px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:15px 0}.creditrow small{color:var(--flame);font:13px/1.7 var(--mono);margin-top:2px}.creditrow b{font-size:17px;font-weight:620}.creditrow p{margin-top:3px}.contact{border-top:1px solid var(--line);padding:26px 0 42px;display:flex;align-items:center;justify-content:space-between;gap:20px}.contact h2{font:500 24px/1.4 var(--sans);letter-spacing:0;margin:0}.email{color:var(--flame);border-bottom:1px solid var(--flame);font:clamp(16px,2.1vw,32px)/1.4 var(--serif)}
+dialog{color:var(--ink);background:var(--plate);border:1px solid #6b685d;padding:0;max-width:min(720px,calc(100vw - 34px));max-height:85vh;width:100%;box-shadow:0 24px 100px #0008}dialog::backdrop{background:#080807c9;backdrop-filter:blur(4px)}.dialogbar{background:#191916;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 16px;gap:10px;color:var(--soft);font:13px var(--mono)}.close{border:1px solid var(--line);color:var(--ink);background:transparent;font-size:14px;padding:6px 10px}.paper{padding:clamp(24px,4vw,48px)}.paper h2{font-family:var(--serif),"Songti SC",serif;font-size:clamp(28px,3vw,42px);margin:9px 0 18px;font-weight:500}.paper h3{font-size:18px;margin-top:18px}.paper p{line-height:1.85;color:#ddd9cd;margin:5px 0}.paper .technical{display:block;margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font:13px/1.6 var(--mono);color:var(--flame)}#cinema{max-width:min(950px,calc(100vw - 24px));background:black}#cinema video{display:block;max-height:68vh;width:100%}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}.skip{position:fixed;left:8px;top:-80px;z-index:10;background:var(--flame);color:#141411;padding:10px}.skip:focus{top:8px}
+@media(min-width:1550px){.heroTitle{font-size:122px}}
+@media(max-width:900px){.intro{grid-template-columns:1fr 33%;gap:22px}.heroTitle{font-size:clamp(60px,8vw,90px)}.projection{grid-template-columns:minmax(0,1.8fr) minmax(215px,1fr)}.notes{padding:18px}.notes h3{font-size:24px}.frame{min-height:305px}.filmstrip{gap:7px}.film b{font-size:14px}.chapter-count{display:none}}
+@media(max-width:680px){.top{min-height:61px}.owner{gap:7px;font-size:15px}.iris{width:25px;height:25px}.iris:after{inset:6px}.owner span:last-child{display:none}.toplinks{gap:13px}.overview{padding:5px 8px}.intro{display:block;padding:29px 0 20px}.heroTitle{font-size:clamp(52px,12vw,78px)}.intro-text{margin-top:18px}.intro-text h2{font-size:20px;margin:0 0 4px}.intro-text p{font-size:15px}.deckbar{padding:8px 12px}.projection{display:flex;flex-direction:column}.frame{min-height:0;aspect-ratio:1.7}.frametop{top:10px;left:12px;right:12px}.frametext{bottom:12px;left:14px}.frametext small{font-size:12px}.frametext h2{font-size:30px}.notes{padding:16px;border-top:1px solid var(--line);border-left:0;display:grid;grid-template-columns:1fr auto;gap:0 9px;align-items:center}.notehead{display:none}.role{grid-column:1/-1;margin:0;font-size:13px}.notes h3{grid-column:1;margin:4px 0 7px;font-size:21px}.notes .synopsis{grid-column:1/-1;grid-row:3;font-size:15px;line-height:1.6}.infoButton{grid-column:2;grid-row:2;margin:0;padding:4px 8px;font-size:13px;min-height:31px}.transport{gap:10px;padding:9px}.play,.clip{font-size:13px;padding:7px 8px}.ruler{min-width:35px}.filmlabel{margin:20px 0 8px}.filmlabel span{font-size:12px}.filmstrip{display:flex;overflow-x:auto;padding:3px 3px 10px;scrollbar-width:thin;scrollbar-color:#7b796d transparent}.film{flex:0 0 33%;min-width:100px}.film img{aspect-ratio:1.9}.film b{padding:4px;font-size:13px}.bio{display:block;padding:42px 0 32px}.credits{margin-top:25px}.creditrow{grid-template-columns:80px 1fr}.contact{flex-wrap:wrap;padding-bottom:34px}.contact h2{font-size:20px}.email{font-size:21px}}
+@media(max-width:370px){.toplinks{gap:8px}.gridmark{display:none}.frametext h2{font-size:24px}.clip .filmicon{display:none}.notes h3{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media screen{header nav a.english-link{display:inline-flex!important;align-items:center;min-height:32px;font:500 14px/1.3 Arial,sans-serif;color:inherit;white-space:nowrap}}@media(max-width:475px){header nav a.english-link{font-size:12px}header nav{gap:8px!important}}
+
+.frame.whole-model{background:#f5f6f1;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:clamp(335px,32vw,510px)}
+.frame.whole-model img{position:relative;width:100%;height:clamp(260px,25vw,420px);object-fit:contain;object-position:center;background:white;align-self:center;animation:none}
+.frame.whole-model:after,.frame.whole-model .frametop{display:none}
+.frame.whole-model .frametext{position:static;background:#181916;padding:8px 16px;display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
+.frame.whole-model .frametext h2{font-size:22px;margin:0}
+.film img[src$="/research.jpg"]{object-fit:contain;background:white}
+.dive{display:block;color:#ffd3b9;text-decoration:underline;text-underline-offset:4px;font-size:15px;margin-top:12px}
+@media(max-width:680px){.frame.whole-model{aspect-ratio:auto;min-height:0}.frame.whole-model img{height:clamp(220px,66vw,340px)}}
+.cut-area{margin-top:36px;padding-top:25px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.cut-heading h2{font:500 clamp(27px,3vw,42px)/1.2 var(--serif),"Songti SC",serif;margin:7px 0 18px}
+.take-buttons{display:flex;gap:0;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:12px}
+.take-buttons button,.cue{background:transparent;text-align:left;border:0;color:var(--soft)}
+.take-buttons button{padding:10px 13px 11px;border-bottom:2px solid transparent;font-size:15px}.take-buttons button[aria-pressed=true]{border-color:var(--flame);color:var(--ink);background:#252420}
+.cut-console{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(220px,1fr);border:1px solid var(--line);background:var(--plate)}
+.cut-screen{min-width:0;background:var(--ground);display:grid;align-content:center;align-self:stretch}.cut-screen video,.cut-screen img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#0e0e0c}
+.cut-screen [hidden]{display:none}.cut-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 13px;border-top:1px solid var(--line)}
+.cut-clock,.cue time{color:var(--flame);font:13px/1.5 var(--mono);font-variant-numeric:tabular-nums}.cut-controls small{color:var(--soft);margin-left:auto}
+.cut-log{display:flex;flex-direction:column;align-items:stretch;justify-content:center;border-left:1px solid var(--line);padding:clamp(16px,2vw,32px)}
+.cut-log h3{font-size:clamp(18px,1.7vw,25px);font-weight:600;margin:0 0 4px}.cut-log .credit{font-size:13px;color:var(--soft);margin-bottom:14px}
+.cut-log ol{list-style:none;display:grid;gap:0;margin:0;padding:0}.cue{display:flex;gap:14px;width:100%;align-items:baseline;border-top:1px solid var(--line);padding:8px 9px;font-size:14px}.cue[aria-current=true]{box-shadow:inset 2px 0 var(--flame);background:#34322d;color:var(--ink)}
+.take-buttons button:hover,.cue:hover{color:var(--flame)}.cut-log p{margin:14px 0 2px;color:#e7e2d6;font-size:15px;min-height:3em;line-height:1.6}.cut-log a{align-self:start}.dive[hidden]{display:none}.fallback-links{display:flex;flex-wrap:wrap;gap:12px}.fallback-links a{text-decoration:underline}
+@media(max-width:680px){.cut-console{display:block}.cut-log{border:0;border-top:1px solid var(--line)}.take-buttons button{flex:1 0 42%;padding:8px;font-size:14px}.cut-area{margin-top:20px}.toplinks{flex-wrap:wrap;justify-content:flex-end;gap:5px 11px}.toplinks a{font-size:13px}.toplinks .contact-nav{display:none}.cut-controls{gap:8px}.cut-controls small{font-size:12px}}
+noscript a{color:var(--flame)}
+</style>
+<noscript><style>.take-buttons,.cut-console,.transport,.filmstrip,.filmlabel,#inspect,#editJump{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#desk">跳到项目放映台</a>
+<div class="wrap">
+<header class="top">
+<a class="owner" href="#start" aria-label="谭诚的放映室，回到顶部"><span class="iris" aria-hidden="true"></span><strong>谭诚</strong><span>Cheng Tan</span></a>
+<nav class="toplinks" aria-label="主导航"><a href="#about">关于我</a><a class="contact-nav" href="#contact">联系</a><a class="overview" href="brief.html">中文速览</a><a class="english-link" lang="en" href="english.html" aria-label="Read my profile in English">English</a></nav>
+</header>
+<main id="start">
+<section class="intro" aria-labelledby="page-name">
+<div><p class="unit">Cheng Tan’s portfolio</p><h1 id="page-name" class="heroTitle" lang="en">Screening <i>Room</i></h1></div>
+<div class="intro-text"><h2>谭诚的项目放映室</h2><p>我做游戏客户端，也研究三维资产生成。这里收录了我的游戏、渲染和研究作品。</p></div>
+</section>
+<section class="deck" id="desk" aria-label="交互项目放映台">
+<div class="deckbar"><span><i class="frameicon" aria-hidden="true"></i> PROJECT MONITOR</span><span class="readout" id="readout">STILL 01 / 05</span></div>
+<div class="projection">
+<figure class="frame" id="frame"><img id="hero-img" src="media/office.jpg" alt="《美味的同事》项目画面"><div class="frametop" aria-hidden="true"><span id="sceneType">UNITY · GAMEPLAY</span><span class="cross"></span></div><figcaption class="frametext"><small id="english" lang="en">DELICIOUS COWORKERS</small><h2 id="title">美味的同事</h2></figcaption></figure>
+<aside class="notes"><div class="notehead">PROJECT NOTES</div><p id="role" class="role">2026 夏 · 西山居 SEED 游戏开发实习</p><h3 id="theme">让水下角色动起来</h3><p id="synopsis" class="synopsis">三周里，我与四名策划、两位程序同伴制作了一个水下办公室。我负责角色控制、同事导航、传送与爆破技能，以及水下画面效果。</p><button type="button" class="infoButton" id="inspect"><span class="plus" aria-hidden="true">＋</span>制作手记</button><a id="editJump" class="dive" href="#cutArea">看实机片段</a><a id="dive" class="dive" href="mechanisms.html">拆解角色系统</a></aside>
+</div>
+<div class="transport"><button type="button" id="advance" class="play" aria-pressed="false"><span class="triangle" aria-hidden="true"></span><span id="playLabel">自动放映</span></button><label class="ruler"><span class="sr">拖动切换项目画面</span><input id="scrub" type="range" min="1" max="5" step="1" value="1"></label><span class="chapter-count" id="counter" aria-hidden="true">01 / 05</span><button type="button" class="clip" id="showFilm"><span class="filmicon" aria-hidden="true"></span>实机短片</button></div>
+</section>
+<div class="filmlabel"><h2>项目底片</h2><span>点选画面或拖动播放头</span></div>
+<nav class="filmstrip" id="strip" aria-label="项目画面选择"></nav>
+<noscript><div class="fallback-links"><a href="mechanisms.html">美味的同事</a><a href="studies.html#fps">个人 FPS</a><a href="studies.html#bronze">青铜推演</a><a href="studies.html#ray">GPU 光线追踪</a><a href="studies.html#research">单图三维生成</a></div></noscript>
+<section class="cut-area" id="cutArea" aria-labelledby="cutTitle">
+<div class="cut-heading"><div class="unit">SCREENING NOTES</div><h2 id="cutTitle">实机片段</h2></div>
+<div class="take-buttons" role="group" aria-label="选择实机片段">
+<button type="button" data-take="0" aria-pressed="true">同事吞食</button>
+<button type="button" data-take="1" aria-pressed="false">传送落点</button>
+<button type="button" data-take="2" aria-pressed="false">FPS 命中反馈</button>
+<button type="button" data-take="3" aria-pressed="false">棋盘消行</button>
+</div>
+<div class="cut-console">
+<div class="cut-screen"><video id="cutVideo" loop muted playsinline preload="none" aria-label="游戏实机片段"></video><img id="cutStill" hidden alt="">
+<div class="cut-controls"><button class="play" type="button" id="cutPlay">播放循环</button><button class="clip" id="cutStills" type="button" aria-pressed="false">看静帧</button><span id="cutTime" class="cut-clock"></span><small id="cutStatus" role="status"></small></div></div>
+<div class="cut-log"><h3 id="cutProject">美味的同事</h3><div class="credit" id="cutCredit">团队 Demo 实机 · 选择时间点可定格</div>
+<ol id="cutCues" aria-label="定格到关键时刻"></ol><p id="cutObservation"></p>
+<a id="cutCase" class="dive" href="mechanisms.html">查看项目技术拆解</a></div></div>
+<noscript><a class="dive" href="media/evidence/takeover.mp4">播放吞食片段</a><a class="dive" href="media/evidence/portal.mp4">播放传送片段</a><a class="dive" href="media/evidence/fps-play.mp4">播放 FPS 片段</a><a class="dive" href="media/evidence/board-play.mp4">播放棋盘片段</a></noscript>
+</section>
+<section id="about" class="bio" aria-labelledby="bio-title">
+<div><div class="unit">Behind the work</div><h2 id="bio-title">关于谭诚</h2><p>我在帝国理工学院从机械工程转入计算机科学。在游戏团队里，我做过水下角色的运动与碰撞，也把消除玩法从白模带入正式工程。在硕士项目中，我把注意力转向单张图像可以生成怎样的三维表面。</p></div>
+<div class="credits"><div class="creditrow"><small>2025–2026</small><div><b>帝国理工学院 · 计算机科学硕士项目</b><p>学习计算机图形学、视觉和机器学习，研究单图到带纹理三维资产的生成流程。</p></div></div><div class="creditrow"><small>2022–2025</small><div><b>帝国理工学院 · 机械工程本科</b><p>一等荣誉学位。曾任机械工程系学生大使，为中学生和家长介绍专业与校园生活。</p></div></div><div class="creditrow"><small>2025</small><div><b>汇丰 · 软件工程实习生</b><p>在客服中后台项目中用 Java 实现业务校验，用 SQL 核对数据，并维护 JUnit 测试。</p></div></div></div>
+</section>
+</main>
+<footer class="contact" id="contact"><h2>联系谭诚</h2><a class="email" href="mailto:tancheng2021@163.com">tancheng2021@163.com</a></footer>
+</div>
+<dialog id="note" aria-labelledby="note-title"><div class="dialogbar"><span>PRODUCTION NOTES</span><button type="button" class="close" data-close>关闭</button></div><article class="paper"><div class="unit" id="note-role"></div><h2 id="note-title"></h2><h3 id="note-head-1"></h3><p id="note-p-1"></p><h3 id="note-head-2"></h3><p id="note-p-2"></p><span class="technical" id="tech"></span></article></dialog>
+<dialog id="cinema" aria-label="游戏实机精选短片"><div class="dialogbar"><span>游戏实机精选短片</span><button type="button" class="close" data-close>关闭</button></div><video id="reel" src="media/showreel.mp4" controls playsinline preload="none" aria-label="游戏实机精选短片"></video></dialog>
+<p class="sr" aria-live="polite" id="announce"></p>
+<script src="case-links.js"></script><script>
+const shots = [
+  {
+    name:'美味的同事', file:'office', alt:'西山居团队 Demo《美味的同事》游戏画面', english:'Delicious Coworkers', type:'Unity · Gameplay',
+    role:'2026 夏 · 西山居 SEED 游戏开发实习', theme:'让水下角色动起来',
+    summary:'三周里，我与四名策划、两位程序同伴制作了一个水下办公室。我负责角色控制、同事导航、传送与爆破技能，以及水下画面效果。',
+    heads:['让蝠鲼贴着墙面游动','把光斑留在场景里'],
+    notes:['宽大的角色贴墙时容易卡住。我把常规移动交给 CharacterController，让角色沿墙滑动，用四个探针检查技能结束时整个身体能否落在目标位置。','相机移动时，屏幕空间采样会让水下光斑一起漂移。我利用深度信息重建场景表面的世界坐标，再采样焦散纹理，并把效果参数开放给策划调整。'],
+    tech:'Unity 2022 · C# · NavMesh · Built-in Render Pipeline'
+  },
+  {
+    name:'第一人称原型',file:'fps',alt:'独立 FPS Demo 的第一人称实机画面',english:'First Person Prototype',type:'Unity · Prototype',
+    role:'2026 春 · 独立开发',theme:'一次开火的反馈',
+    summary:'我独立制作了一个小型 FPS Demo。玩家可以移动、瞄准和开火，敌人会判断视野与遮挡，在巡逻和追击之间切换。',
+    heads:['让准星和枪口对准同一处','让下一次开火复用对象'],
+    notes:['相机射线先找到目标位置，再从枪口向该位置发射实体弹。开火事件同时驱动后坐、枪口火焰和准星扩张，把输入与画面反馈连在一起。','子弹、枪口火焰与命中特效接入可预加载、动态扩容的对象池。每次复用时重置速度、粒子状态和生命周期。'],
+    tech:'Unity · C# · Rigidbody · NavMeshAgent'
+  },
+  {
+    name:'青铜推演',file:'bronze',alt:'活动玩法《青铜推演》的滑块棋盘',english:'Bronze Puzzle',type:'Game Event · Puzzle',
+    role:'2024 夏 · 祖龙娱乐游戏开发实习',theme:'一行方块如何消除',
+    summary:'我参与《龙族：卡塞尔之门》的限时活动《青铜推演》，先用 Unity 做可玩的滑块白模，再参与 UE4 正式工程的玩法逻辑与测试。',
+    heads:['先在白模里验证规则','再到正式工程里校准反馈'],
+    notes:['我用二维数组记录 9 × 9 棋盘上每格的占用情况。长度不同的滑块横移后，根据支撑关系执行下落、满行消除与底部补行。','在 UE4 与 UnLua 工程中，我参与逻辑编写与测试，并同策划、UI、美术核对触发时序、显示层级和方块下落的表现。'],
+    tech:'Unity · UE4 · UnLua · Gameplay Prototyping'
+  },
+  {
+    name:'GPU 光线追踪',file:'ray',alt:'GPU 光线追踪课程项目的最终渲染画面',english:'GPU Ray Tracing',type:'GLSL · Rendering',
+    role:'2026 · 帝国理工学院图形学课程',theme:'从光线读懂一帧',
+    summary:'在课程给定的 ShaderLabWeb 框架中，我用 GLSL 实现 GPU 光线追踪。这张图呈现了扩展任务的最终渲染结果。',
+    heads:['从相机建立射线','让代码成为可检查的画面'],
+    notes:['我在着色器中根据相机位置、旋转和视场建立每个像素对应的观察射线，并处理透视与正交投影的不同起点和方向。','我保留了着色器配置和扩展场景的渲染截图。对照二者，可以把画面中的形体与照明，同相应的相机和光源设置联系起来。'],
+    tech:'GLSL ES · GPU · ShaderLabWeb'
+  },
+  {
+    name:'单图三维生成',file:'research',alt:'研究项目中的人鱼三维重建正面视图',english:'Image to 3D',type:'Research · 3D Assets',
+    role:'2026 · 计算机科学硕士研究项目',theme:'从一张图到立体表面',
+    summary:'我把 TRELLIS.2 的形状生成与 MV-Adapter 的外观生成连接起来，研究输入图案的保留、表面连续性和薄结构之间的取舍。',
+    heads:['让形状和外观使用同一套几何条件','观察重新构建表面的代价'],
+    notes:['我通过显式网格接口连接两个生成模块，处理表面表示和相机对应关系，再用原图与几何条件生成外观。','在外观生成之前进行体素重网格，可以改善部分表面的连续性和构件连接。但在薄结构上，也观察到局部增厚与精细轮廓损失。'],
+    tech:'TRELLIS.2 · MV-Adapter · Voxel Remeshing'
+  }
+];
+const el = id => document.getElementById(id);
+let current = -1;
+let timer = null;
+const buttons = shots.map((s,i) => {
+  const button = document.createElement('button');
+  button.type='button'; button.className='film'; button.setAttribute('aria-label','放映'+s.name);
+  const img = document.createElement('img'); img.src='media/filmstrip/'+s.file+'.jpg'; img.loading='lazy'; img.alt='';
+  const label = document.createElement('b'); label.textContent=s.name;
+  button.append(img,label);
+  button.addEventListener('click',()=>{ stop(); select(i,true); });
+  el('strip').append(button); return button;
+});
+function select(i, announce=false) {
+  const changed=current!==-1 && i!==current;
+  current=i; el('editJump').hidden=i>2; const s=shots[i]; const serial=String(i+1).padStart(2,'0');
+  el('frame').classList.toggle('whole-model',s.file==='research'); linkCase(el('dive'),caseOrder[i]); el('hero-img').src='media/'+s.file+'.jpg'; el('hero-img').alt=s.alt;
+  for (const [id,t] of Object.entries({title:s.name,english:s.english.toUpperCase(),sceneType:s.type.toUpperCase(),role:s.role,theme:s.theme,synopsis:s.summary,readout:'STILL '+serial+' / 05',counter:serial+' / 05'})) el(id).textContent=t;
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  el('scrub').value=i+1; el('scrub').setAttribute('aria-valuetext',s.name+'，第 '+(i+1)+' 个项目');
+  if(changed){el('frame').classList.remove('change'); void el('frame').offsetWidth; el('frame').classList.add('change');}
+  const rail=el('strip'), b=buttons[i], bounds=rail.getBoundingClientRect(), frame=b.getBoundingClientRect();
+  if (frame.left < bounds.left || frame.right > bounds.right) rail.scrollLeft += frame.left-bounds.left-(bounds.width-frame.width)/2;
+  if(announce) el('announce').textContent='当前放映，'+s.name;
+}
+el('editJump').addEventListener('click',()=>{
+  stop();
+  document.querySelector('[data-take="'+[0,2,3][current]+'"]').click();
+});
+function stop(){
+  clearInterval(timer); timer=null;
+  el('advance').setAttribute('aria-pressed','false'); el('playLabel').textContent='自动放映'; el('advance').firstElementChild.className='triangle';
+}
+el('advance').addEventListener('click',()=>{
+  if(timer){stop();return;}
+  select((current+1)%shots.length,true);
+  timer=setInterval(()=>select((current+1)%shots.length,true),6500);
+  el('advance').setAttribute('aria-pressed','true'); el('playLabel').textContent='暂停放映'; el('advance').firstElementChild.className='paused';
+});
+el('scrub').addEventListener('input',e=>{stop(); select(Number(e.target.value)-1);});
+el('strip').addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();stop();
+  const focused=buttons.indexOf(document.activeElement);
+  const from=focused===-1?current:focused;
+  const i=e.key==='Home'?0:e.key==='End'?shots.length-1:(from+(e.key==='ArrowRight'?1:-1)+shots.length)%shots.length;
+  select(i,true);buttons[i].focus({preventScroll:true});
+});
+el('inspect').addEventListener('click',()=>{
+  stop(); const s=shots[current];el('note-title').textContent=s.name; el('note-role').textContent=s.role;
+  s.notes.forEach((p,j)=>{el('note-head-'+(j+1)).textContent=s.heads[j];el('note-p-'+(j+1)).textContent=p;});
+  el('tech').textContent=s.tech;el('note').showModal();
+});
+el('showFilm').addEventListener('click',()=>{
+  stop();el('cinema').showModal();el('reel').play().catch(()=>{});
+});
+document.querySelectorAll('dialog').forEach(d=>{
+  d.querySelector('[data-close]').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
+});
+el('cinema').addEventListener('close',()=>el('reel').pause());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+select(initialCase());
+</script><script src="splicer.js"></script></body></html>

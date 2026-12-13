@@ -11,13 +11,9 @@ from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-EDITIONS = ("workshop", "cabinet", "arcade", "lighttable", "press")
-EDITION_PAGES = {f"{edition}.html" for edition in EDITIONS}
-PAGES = EDITION_PAGES | {"index.html", "brief.html", "mechanisms.html", "studies.html", "english.html"}
-CODE = {
-    "cases.js", "case-links.js", "mechanisms.css", "mechanisms.js",
-    "studies.css", "studies.js", "clippings.js", "splicer.js", "target-card.js",
-}
+PAGES = {"index.html", "brief.html", "mechanisms.html", "studies.html", "english.html"}
+OLD_PAGES = ("workshop.html", "cabinet.html", "arcade.html", "lighttable.html", "press.html")
+CODE = {"film-theme.css", "research-model.js", "case-links.js", "mechanisms.css", "mechanisms.js", "studies.css", "studies.js", "splicer.js"}
 
 # Dynamic selections (including model variants and video seeking) need files
 # that a crawl of the initial page cannot discover.
@@ -32,10 +28,11 @@ def public_files():
     }
     evidence.update(f"board-{i:02d}" for i in range(1, 7))
     files = PAGES | CODE | {
+        "media/evidence/fps-play.mp4", "media/evidence/board-play.mp4",
         "cheng-tan-portfolio.pdf", "media/showreel.mp4", "media/evidence/portal.mp4", "media/evidence/takeover.mp4",
     }
     files.update(f"media/{name}.jpg" for name in images)
-    files.update(f"media/preview-{name}.jpg" for name in EDITIONS)
+    files.update(f"media/filmstrip/{name}.jpg" for name in ("office", "fps", "bronze", "ray", "research"))
     files.update(f"media/evidence/{name}.jpg" for name in evidence)
     for frame in ("approach", "arrival", "contact", "inherited"):
         files.add(f"media/mechanisms/{frame}.jpg")
@@ -49,7 +46,6 @@ class References(HTMLParser):
         super().__init__()
         self.urls = []
         self.ids = set()
-        self.cards = []
 
     def handle_starttag(self, tag, attrs):
         fields = dict(attrs)
@@ -58,8 +54,6 @@ class References(HTMLParser):
         for attr in ("src", "href", "poster"):
             if fields.get(attr):
                 self.urls.append(fields[attr])
-        if tag == "a" and "card" in (fields.get("class") or "").split():
-            self.cards.append(fields.get("href"))
 
 
 def check_pages(directory, files):
@@ -69,10 +63,6 @@ def check_pages(directory, files):
         refs.feed((directory / name).read_text(encoding="utf-8"))
         refs.close()
         pages[name] = refs
-
-    cards = pages["index.html"].cards
-    if len(cards) != len(EDITION_PAGES) or set(cards) != EDITION_PAGES:
-        raise ValueError("index.html must link to each of the five public editions exactly once")
 
     for name, page in pages.items():
         for raw in page.urls:
@@ -87,10 +77,19 @@ def check_pages(directory, files):
             fragment = unquote(url.fragment)
             if not fragment or target not in pages:
                 continue
-            if target == "english.html" and fragment in EDITIONS:
-                continue  # The English reader handles these edition routes in JS.
             if fragment not in pages[target].ids:
                 raise ValueError(f"{name}: missing fragment {raw}")
+
+
+def write_old_links(directory):
+    for name in OLD_PAGES:
+        default = "index.html?project=research" if name == "cabinet.html" else "index.html"
+        html = f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="robots" content="noindex"><title>谭诚 · 放映室</title>
+<script>location.replace((location.search ? 'index.html' + location.search : '{default}') + location.hash)</script>
+<meta http-equiv="refresh" content="0; url={default}">
+<a href="{default}">进入放映室</a></html>"""
+        (directory / name).write_text(html, encoding="utf-8")
 
 
 def build():
@@ -114,8 +113,9 @@ def build():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
         check_pages(stage, set(files))
+        write_old_links(stage)
         stage.rename(output)
-    print(f"Built {len(EDITIONS)} editions and {len(files)} public files in dist/")
+    print(f"Built the screening room and {len(files)} public files in dist/")
 
 
 if __name__ == "__main__":

@@ -1,14 +1,9 @@
 const el=id=>document.getElementById(id);
-const from=new URLSearchParams(location.search).get('from');
-const editions={arcade:'卡带主机',lighttable:'放映室',press:'个人号外',workshop:'运动工坊',cabinet:'翻面标本柜'};
 function setNavigation(){
- const project=location.hash.slice(1)||'research';
- if(Object.hasOwn(editions,from)){
-   el('back').href=from+'.html?project='+encodeURIComponent(project);
-   el('back').textContent='返回'+editions[from];
-   el('flagship').href='mechanisms.html?from='+from;
- }
- document.querySelectorAll('.rail a[href^="#"]').forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+project)));
+ const project=location.hash.slice(1);
+ const active=['research','fps','bronze','ray'].includes(project)?project:'research';
+ el('back').href='index.html?project='+active;
+ document.querySelectorAll('.rail a[href^="#"]').forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+active)));
 }
 setNavigation();window.addEventListener('hashchange',setNavigation);
 

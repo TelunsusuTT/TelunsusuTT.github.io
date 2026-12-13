@@ -31,7 +31,7 @@ jobs:
       - name: Install the browser test driver
         run: npm install --prefix "$RUNNER_TEMP/portfolio-checks" --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
 
-      - name: Test five editions under a project URL prefix
+      - name: Test the screening room under a project URL prefix
         run: |
           mkdir -p "$RUNNER_TEMP/portfolio-preview"
           ln -s "$GITHUB_WORKSPACE/dist" "$RUNNER_TEMP/portfolio-preview/portfolio"
@@ -82,7 +82,7 @@ jobs:
             sleep 4
           done
           grep --quiet --fixed-strings --line-regexp "$GITHUB_SHA" "$RUNNER_TEMP/portfolio-revision"
-          for page in index brief workshop cabinet arcade lighttable press; do
+          for page in index brief mechanisms studies english; do
             curl --fail --location --show-error --silent --retry 3 --max-time 20 "$base/$page.html?rev=$GITHUB_SHA" -o "$RUNNER_TEMP/portfolio-page"
             grep --quiet --ignore-case '<title>' "$RUNNER_TEMP/portfolio-page"
           done

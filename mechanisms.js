@@ -1,11 +1,5 @@
 'use strict';
 const el = id => document.getElementById(id);
-const originPage = new URLSearchParams(location.search).get('from');
-const editions = ['arcade', 'lighttable', 'press', 'workshop', 'cabinet'];
-if (editions.includes(originPage)) {
-  document.querySelectorAll('.back').forEach(link => { link.href = originPage + '.html?project=coworkers'; });
-}
-
 const signalPaths = {
   player: [
     ['语义输入', 'Move 意图', '输入系统发出移动方向', '队友提供的输入系统将操作转换为语义意图。3C 接收的是方向，具体按键可以独立配置。'],
